@@ -150,10 +150,16 @@ An [example](https://inderpreet221099.medium.com/the-convnet-world-f227931d5570)
 
 The left one is the standard convolution. The right one is the dilated convolution. We can see that at the summation, it is s+lt=p that we will skip some points during convolution [[10](https://towardsdatascience.com/review-dilated-convolution-semantic-segmentation-9d5a5bd768f5)]. Don't worry, you don't have to be a math major to know what the equation does, visually it's very easy to understand:
 
-<p align="center">
-  <img src="https://miro.medium.com/v2/resize:fit:640/format:webp/0*oX5IPr7TlVM2NpEU.gif" alt="dilated_l_1" width="400">
-  <img src="https://miro.medium.com/v2/resize:fit:640/format:webp/0*3cTXIemm0k3Sbask.gif" alt="dilated_l_2" width="400">
-</p>
+<table style="width:100%; table-layout:fixed;" align="center">
+  <tr>
+    <td><img src="https://miro.medium.com/v2/resize:fit:640/format:webp/0*oX5IPr7TlVM2NpEU.gif" alt="dilated_l_1" width="400"></td>
+    <td><img src="https://miro.medium.com/v2/resize:fit:640/format:webp/0*3cTXIemm0k3Sbask.gif" alt="dilated_l_2" width="400"></td>
+  </tr>
+  <tr>
+    <td>Standard Convolution (l=1)</td>
+    <td>Dilated Convolution (l=2)</td>
+  </tr>
+</table>
 
 On the left we have the standard convolution l=1 and on the right we have an example of dilated convolution when l=2 (same as `torch.nn.Conv2d(in_channels=1, out_channels=1, kernel_size=3, stride=1, padding=0, dilation=2)`). We can see that the receptive field is larger compared to the standard one. 
 
@@ -163,16 +169,72 @@ On the left we have the standard convolution l=1 and on the right we have an exa
 
 The above figure shows more examples about the receptive field. What is this useful for? Well, according to [Yu and Koltun (2015)](https://arxiv.org/abs/1511.07122) dilated convolutions support exponentially expanding receptive fields without losing resolution or coverage. They developed a new convolutional network module (in 2015) based on dilated convolutions for semantic segmentation and increased the accuracy of state-of-the-art.
 
-## Groups, Depthwise, and Depthwise-Separable
+## Groups
+
+The idea here is to 'separate' the number of channels that the filters will have in N groups (up to the maximum number of input channels). Honestly, I would try to explain textually how it works, but the following [video](https://www.youtube.com/watch?v=vVaRhZXovbw) does it better, so I'll just leave the gifs he uses to have them at hand.
+
+<table style="width:100%; table-layout:fixed;" align="center">
+  <tr>
+    <td><img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/convolution-animation-3x3-kernel.gif?raw=true" alt="groups_1" width="500"></td>
+    <td><img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/convolution-animation-3x3-kernel-2-groups.gif?raw=true" alt="groups_2" width="500"></td>
+  </tr>
+  <tr>
+    <td>1 Group	</td>
+    <td>2 Groups</td>
+  </tr>
+</table>
+
+To contribute something (because the video is great), the two-group convolution in code would look like this:
+```python
+torch.nn.Conv2d(in_channels=8, out_channels=8, kernel_size=3, stride=1, padding=0, dilation=1, groups=2)
+```
+
+The main purpose of doing this is to reduce the computational complexity (in the [Encoder](https://github.com/semilleroCV/deep-learning-notes/wiki/Module-2#encoder) we will study why) of performing such deep operations.
 
 ### Depthwise Convolution
 
+What we do here is to use as many groups as there are channels in the input. Again, thanks to [Animated AI](https://animatedai.github.io/) for making the following animation:
+
+<p align="center">
+  <img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/depthwise-convolution-animation-3x3-kernel.gif?raw=true" alt="depthwise_convolution" height='400'>
+</p>
+
+```python
+torch.nn.Conv2d(in_channels=8, out_channels=8, kernel_size=3, stride=1, padding=0, dilation=1, groups=8)
+```
+
+It is as if we had a grayscale image (a single channel) and convolved it with one (1) filter, that for eight times and at the end we concatenated everything. But if we do this repeatedly we will lose all the information that is related between the channels (at the depth level).
+
 ### Depthwise-Separable Convolution
 
-- https://www.youtube.com/watch?v=vVaRhZXovbw
-- https://towardsdatascience.com/review-xception-with-depthwise-separable-convolution-better-than-inception-v3-image-dc967dd42568
+**Pointwise Convolution**: To remedy the Depthwise Convolution problem and use as little computation as possible, one by one or pointwise convolutions are applied to map correlations at depth level. In code it looks like this (check the kernel_size and groups):
+
+```python
+torch.nn.Conv2d(in_channels=8, out_channels=8, kernel_size=1, stride=1, padding=0, dilation=1, groups=1)
+```
+
+If we apply the two types of convolution one after the other, it will look like this (i recommend you to watch the [video](https://youtu.be/vVaRhZXovbw?t=143) to understand it):
+
+<p align="center">
+  <img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/depthwise-separable-convolution-animation-3x3-kernel.gif?raw=true" alt="depthwise_separable_convolution" height='400'>
+</p>
+
+Here is the code:
+
+```python
+torch.nn.Sequential(
+  torch.nn.Conv2d(in_channels=8, out_channels=8, kernel_size=3, stride=1, padding=1, groups=8, bias=False), # depthwise
+  torch.nn.Conv2d(in_channels=8, out_channels=8, kernel_size=1, stride=1, padding=0, groups=1, bias=False) # pointwise
+)
+```
+
+The intuition behind this is that cross-channel correlations (at the depth level) and spatial correlations are sufficiently decoupled that it is preferable not to map them at the same time [[11](https://arxiv.org/abs/1610.02357)].
 
 ## Deformable
+
+This type of convolution gained popularity in a paper published in 2017 'Deformable Convolutional Networks' by [Dai et al. (2017)](https://arxiv.org/abs/1703.06211)
+
+A key issue with traditional convolutions is their inability to adapt to geometric variations and transformations. Using fixed geometric structures [[12](https://medium.com/@alejandro.itoaramendia/deformable-convolutional-networks-a-complete-guide-eadd9f1f8ce2)].
 
 - https://arxiv.org/pdf/1703.06211
 
@@ -183,18 +245,28 @@ The above figure shows more examples about the receptive field. What is this use
 # Encoder
 
 - https://poloclub.github.io/cnn-explainer/ (brutal demo)
-- https://bouzouitina-hamdi.medium.com/alexnet-imagenet-classification-with-deep-convolutional-neural-networks-d0210289746b
-- https://github.com/dansuh17/alexnet-pytorch
-- https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf
-- https://blog.paperspace.com/vgg-from-scratch-pytorch/
-- https://arxiv.org/abs/1409.1556
-- https://www.youtube.com/watch?v=gKCuWBpg1bU&list=PLWzLQn_hxe6YL-9JiKwIZqIuB8jliA-Fs&index=11
-- https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7780459
+- start with mention https://doi.org/10.1109/5.726791 LeNet
+- https://bouzouitina-hamdi.medium.com/alexnet-imagenet-classification-with-deep-convolutional-neural-networks-d0210289746b (alexnet)
+- https://github.com/dansuh17/alexnet-pytorch (alexnet)
+- https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf (alexnet)
+- https://blog.paperspace.com/vgg-from-scratch-pytorch/ (vgg)
+- https://arxiv.org/abs/1409.1556 (vgg)
+- https://www.youtube.com/watch?v=C86ZXvgpejM (inception) -> reduced computational cost
+- https://www.youtube.com/watch?v=gKCuWBpg1bU&list=PLWzLQn_hxe6YL-9JiKwIZqIuB8jliA-Fs&index=11 (resnet)
+- https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7780459 (resnet)
+- https://towardsdatascience.com/review-xception-with-depthwise-separable-convolution-better-than-inception-v3-image-dc967dd42568 (xception)
 
 # Decoder
 
+## Upsample
+
 - https://pytorch.org/docs/stable/generated/torch.nn.Upsample.html
+## ConvTranspose2d
+
 - https://towardsdatascience.com/what-is-transposed-convolutional-layer-40e5e6e31c11
+
+## Pixel Shuffle
+
 - https://github.com/semilleroCV/deep-learning-notes/blob/main/notebooks/modules/pixel-shuffle.ipynb
 - https://www.youtube.com/watch?v=FqRYbnKXjhE
 
