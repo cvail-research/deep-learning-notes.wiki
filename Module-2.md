@@ -25,7 +25,7 @@ Simple, at the beginning the origin of the kernel will coincide with the corner 
 
 As you could see in the animation above, when the kernel is at the edges of the image, it had values that did not match any in the image and these were multiplied by some numbers. Those numbers that 'extend' the image are called **padding**. Padding involves adding extra pixels around the border of the image before convolution [[4](https://www.geeksforgeeks.org/cnn-introduction-to-padding/)]. 
 
-There are several types of paddings used in deep learning (*blue maps are inputs, and cyan maps are outputs*) [[5]](https://arxiv.org/pdf/1603.07285):
+There are several types of paddings used in deep learning (*blue maps are inputs, and cyan maps are outputs*) [[5](https://arxiv.org/pdf/1603.07285)]:
 - **Valid**: This type of padding can be considered as no padding. Here the output image is smaller than the input image.
 
 <p align="center">
@@ -73,8 +73,6 @@ As you may have noticed, the stride can be configured to be applied both vertica
   <img src="https://github.com/user-attachments/assets/38ce2a2c-662c-4abf-8290-c11137c384ef" alt="stride_not_computed" height='400'>
 </p>
 
-## Bias
-
 ## Let's combine them
 
 <p align="center">
@@ -97,18 +95,79 @@ torch.nn.Conv2d(in_channels, out_channels, kernel_size, stride=1, padding=0, dil
 As you are curious you may have wondered what `in_channels`, `out_channels`, `dilation`, `groups`, `bias` mean (`device` and `dtype` are related to the hardware and data type with which the computation will be performed, so we will not deal with them). So, I would like to welcome you to true convolution, the one that allows us to classify puppies in images, tell us in which pixels a person is located, detect objects and even classify breast cancer ;).
 
 <p align="center">
-  <img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/convolution-animation-3x3-kernel.gif" alt="image with parameters" height='400'>
+  <img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/convolution-animation-3x3-kernel.gif" alt="image_with_all_parameters" height='400'>
 </p>
 
 I strongly recommend you to watch the explanations of the following [channel](https://www.youtube.com/@animatedai/videos), they are extremely valuable to understand these concepts. 
 
 ## In channels and Out channels
 
+The **input channels** are the number of matrices that represent our image, for example, in a grayscale image only one matrix is needed (`in_channels = 1`), this is the case of the images that we were seeing in the [2D Convolution section](https://github.com/semilleroCV/deep-learning-notes/wiki/Module-2#2d-convolution). But in case of an RGB image we need three (`in_channels = 3`) or in case of a spectral image we need several.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6872bd4f-72ec-4b69-b88d-6c820c8484df" alt="in_channels" height='400'>
+</p>
+
+And the **output channels** are the number of filters through which we will convolve our **input channels**. These filters will have the same depth as the input channels. For example, if we create our convolution with the following parameters:
+
+```python
+torch.nn.Conv2d(in_channels=3, out_channels=1, kernel_size=3, stride=1, padding='valid')
+```
+
+We will have one (1) filter of size 3x3 with three (3) depth channels that will convolve with our input image that also has three (3) depth channels, visually it will look like this:
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0477900a-ff35-4861-ba36-1bafcf8097c9" alt="pre_out_channels" height='400'>
+</p>
+
+In the gif, what you see shaded in the image is the filter iterating through each input channel. Then, each cube that appears is the result of the element-wise multiplication between each input channel and its corresponding filter channel. And at this moment you see that three (3) channels come out of the convolution, and we put that we wanted only one (`out_channels=1`), so, what happens now is to add those three channels to end up with only one.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3b32fda3-89b4-474b-904f-e63e51d827a6" alt="out_channels" height='400'>
+</p>
+
+Thanks to the following [source](https://towardsdatascience.com/intuitively-understanding-convolutions-for-deep-learning-1f6f42faee1) for the images, I invite you to check it out.
+
+## Bias
+
+Finally, then there’s the bias term. The way the bias term works here is that each output filter has one bias term. The bias gets added to the output channel so far to produce the final output channel [[9](https://inderpreet221099.medium.com/the-convnet-world-f227931d5570)].
+
+<p align="center">
+  <img src="https://miro.medium.com/v2/resize:fit:588/format:webp/1*RYYucIh3U-YFxrIkyQKzRw.gif" alt="bias_term" height='400'>
+</p>
+
+An [example](https://inderpreet221099.medium.com/the-convnet-world-f227931d5570) both visually and mathematically of what is going on that I like is the following. In this example we have `in_channels = 3` (any RGB image), with a particular padding and we are convolving it with one (1) filter. 
+
+<p align="center">
+  <img src="https://miro.medium.com/v2/resize:fit:720/format:webp/1*Ch23Xi-vJt_hDSBGDAx5PA.gif" alt="complete_example" height='400'>
+</p>
+
 ## Dilation
 
-- https://towardsdatascience.com/review-dilated-convolution-semantic-segmentation-9d5a5bd768f5
+<p align="center">
+  <img src="https://miro.medium.com/v2/resize:fit:640/format:webp/1*mlHFvK6H_wMCyURSZNZWGQ.png" alt="dilated_convolution" style="max-width: 100%; height: auto;">
+</p>
+
+The left one is the standard convolution. The right one is the dilated convolution. We can see that at the summation, it is s+lt=p that we will skip some points during convolution [[10](https://towardsdatascience.com/review-dilated-convolution-semantic-segmentation-9d5a5bd768f5)]. Don't worry, you don't have to be a math major to know what the equation does, visually it's very easy to understand:
+
+<p align="center">
+  <img src="https://miro.medium.com/v2/resize:fit:640/format:webp/0*oX5IPr7TlVM2NpEU.gif" alt="dilated_l_1" width="400">
+  <img src="https://miro.medium.com/v2/resize:fit:640/format:webp/0*3cTXIemm0k3Sbask.gif" alt="dilated_l_2" width="400">
+</p>
+
+On the left we have the standard convolution l=1 and on the right we have an example of dilated convolution when l=2 (same as `torch.nn.Conv2d(in_channels=1, out_channels=1, kernel_size=3, stride=1, padding=0, dilation=2)`). We can see that the receptive field is larger compared to the standard one. 
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4aba509d-6770-46eb-8bcc-b1215ac3ae62" alt="some_dilated_examples" height='400'>
+</p>
+
+The above figure shows more examples about the receptive field. What is this useful for? Well, according to [Yu and Koltun (2015)](https://arxiv.org/abs/1511.07122) dilated convolutions support exponentially expanding receptive fields without losing resolution or coverage. They developed a new convolutional network module (in 2015) based on dilated convolutions for semantic segmentation and increased the accuracy of state-of-the-art.
 
 ## Groups, Depthwise, and Depthwise-Separable
+
+### Depthwise Convolution
+
+### Depthwise-Separable Convolution
 
 - https://www.youtube.com/watch?v=vVaRhZXovbw
 - https://towardsdatascience.com/review-xception-with-depthwise-separable-convolution-better-than-inception-v3-image-dc967dd42568
