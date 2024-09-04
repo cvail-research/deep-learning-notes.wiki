@@ -19,13 +19,13 @@ Design of kernels is based on high levels mathematics. There, now that we have o
   <img src="https://github.com/user-attachments/assets/2f424b57-c7b9-408c-947a-ef17cf75cec8" alt="2D_Convolution_Animation" style="max-width: 100%; height: auto;">
 </p>
 
-Simple, at the beginning the origin of the kernel will coincide with the corner of our image (in this case), a pointwise multiplication is computed, then all the values of this multiplication are added and the result will be the corner of the new image. Then the kernel origin will iterate through the whole image and we get our new image smoothed or sharpened, etc.
+Simple, at the beginning the origin of the kernel will coincide with the corner of our image (in this case), an element-wise multiplication is computed, then all the values of this multiplication are added, and the result will be the corner of the new image. Then the kernel origin will iterate through the whole image and we get our new image smoothed or sharpened, etc.
 
 ## Padding
 
 As you could see in the animation above, when the kernel is at the edges of the image, it had values that did not match any in the image and these were multiplied by some numbers. Those numbers that 'extend' the image are called **padding**. Padding involves adding extra pixels around the border of the image before convolution [[4](https://www.geeksforgeeks.org/cnn-introduction-to-padding/)]. 
 
-There are several types of paddings used in deep learning (*blue maps are inputs, and cyan maps are outputs*) [5](https://arxiv.org/pdf/1603.07285):
+There are several types of paddings used in deep learning (*blue maps are inputs, and cyan maps are outputs*) [[5]](https://arxiv.org/pdf/1603.07285):
 - **Valid**: This type of padding can be considered as no padding. Here the output image is smaller than the input image.
 
 <p align="center">
@@ -44,9 +44,9 @@ There are several types of paddings used in deep learning (*blue maps are inputs
   <img src="https://github.com/vdumoulin/conv_arithmetic/blob/master/gif/full_padding_no_strides.gif?raw=true" alt="same_padding_animation" height='400'>
 </p>
 
-Additionally, you can also vary the values with which the padding is filled, some of these variations are: with zeros, with a constant, with a reflection or with a replication, see it in detail [here](https://github.com/christianversloot/machine-learning-articles/blob/main/using-constant-padding-reflection-padding-and-replication-padding-with-keras.md). Here you may also notice that the amount of padding that is added horizontally should not be strictly the same as vertically. There are cases where more is added in one direction than in the other.
+Additionally, you can also vary the values with which the padding is filled, some of these variations are: with zeros, with a constant, with a reflection, with a replication or circularly, see it in detail [here](https://github.com/christianversloot/machine-learning-articles/blob/main/using-constant-padding-reflection-padding-and-replication-padding-with-keras.md). Here you may also notice that the amount of padding that is added horizontally should not be strictly the same as vertically. There are cases where more is added in one direction than in the other.
 
-![filling padding](https://github.com/user-attachments/assets/f9d068bf-5869-4c53-9a04-f7994c26b62a)
+![filling padding](https://github.com/user-attachments/assets/486b1de8-0f84-467d-8a7a-82a866b7c110)
 
 If you want to study a little bit in depth **why padding is used**, I recommend you to check the following resources [[6](https://d2l.ai/chapter_convolutional-neural-networks/padding-and-strides.html), [7](https://analyticsindiamag.com/developers-corner/guide-to-different-padding-methods-for-cnn-models/)].
 
@@ -73,6 +73,8 @@ As you may have noticed, the stride can be configured to be applied both vertica
   <img src="https://github.com/user-attachments/assets/38ce2a2c-662c-4abf-8290-c11137c384ef" alt="stride_not_computed" height='400'>
 </p>
 
+## Bias
+
 ## Let's combine them
 
 <p align="center">
@@ -98,9 +100,22 @@ As you are curious you may have wondered what `in_channels`, `out_channels`, `di
   <img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/convolution-animation-3x3-kernel.gif" alt="image with parameters" height='400'>
 </p>
 
+I strongly recommend you to watch the explanations of the following [channel](https://www.youtube.com/@animatedai/videos), they are extremely valuable to understand these concepts. 
 
+## In channels and Out channels
 
-- https://animatedai.github.io/
+## Dilation
+
+- https://towardsdatascience.com/review-dilated-convolution-semantic-segmentation-9d5a5bd768f5
+
+## Groups, Depthwise, and Depthwise-Separable
+
+- https://www.youtube.com/watch?v=vVaRhZXovbw
+- https://towardsdatascience.com/review-xception-with-depthwise-separable-convolution-better-than-inception-v3-image-dc967dd42568
+
+## Deformable
+
+- https://arxiv.org/pdf/1703.06211
 
 # Pooling
 
