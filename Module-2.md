@@ -232,11 +232,68 @@ The intuition behind this is that cross-channel correlations (at the depth level
 
 ## Deformable
 
-This type of convolution gained popularity in a paper published in 2017 'Deformable Convolutional Networks' by [Dai et al. (2017)](https://arxiv.org/abs/1703.06211)
+This type of convolution gained popularity in 'Deformable Convolutional Networks' a paper published by [Dai et al. (2017)](https://arxiv.org/abs/1703.06211). They assure that a key issue with traditional convolutions is their inability to adapt to geometric variations and transformations. Using fixed geometric structures [[12](https://medium.com/@alejandro.itoaramendia/deformable-convolutional-networks-a-complete-guide-eadd9f1f8ce2)].
 
-A key issue with traditional convolutions is their inability to adapt to geometric variations and transformations. Using fixed geometric structures [[12](https://medium.com/@alejandro.itoaramendia/deformable-convolutional-networks-a-complete-guide-eadd9f1f8ce2)].
+One way to attack this problem is to perform transformations to the input images (data augmentation) but they explored something different, instead of transforming the inputs, why not transform the convolutions. So what are deformable convolutions? Deformable convolutions allows the filter to dynamically adjust its sampling locations with learnable offsets so that a better spatial relationship of the input data may be modelled.
 
-- https://arxiv.org/pdf/1703.06211
+<table style="width:100%; table-layout:fixed;" align="center">
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/06e1ac3e-4f21-45a6-b9fe-efe9d8d37fb0" alt="standard_convolution" width="400"></td>
+    <td><img src="https://github.com/user-attachments/assets/5437c5d9-d5fc-4eb2-bf97-baa6e10f885a" alt="deformed_convolution_1" width="400"></td>
+    <td><img src="https://github.com/user-attachments/assets/40353dca-a73c-493c-a388-d46d93bf6e3b" alt="deformed_convolution_2" width="400"></td>
+    <td><img src="https://github.com/user-attachments/assets/09cf5c00-e1cf-45c0-9814-c05e1358c54a" alt="deformed_convolution_3" width="400"></td>
+  </tr>
+  <tr>
+    <td width="25%">Regular sampling grid (green points) of standard convolution</td>
+    <td width="25%">Deformed sampling locations (dark blue points) with augmented offsets (light blue arrows) in deformable convolution</td>
+    <td width="25%">Special case of deformable convolution</td>
+    <td width="25%">Special case of deformable convolution</td>
+  </tr>
+</table>
+
+How does this work? First we have to go over standard convolution, so imagine the region that a filter looks at as a grid. To each pixel, we are going to put some coordinates (offset=0). Standard convolution multiplies each filter weight with its corresponding coordinate (offset=0) in the field we are looking at in the image.
+
+<table style="width:100%; table-layout:fixed;" align="center">
+  <tr>
+    <td><img src="https://miro.medium.com/v2/resize:fit:720/format:webp/1*GODqmhOsnUkRiign4NIryg.png" alt="field_grid" width="500"></td>
+    <td><img src="https://github.com/user-attachments/assets/fa29b8cc-8ba9-4b0f-9f9b-d16bae1146c0" alt="groups_2" width="500"></td>
+  </tr>
+  <tr>
+    <td>Field of the image that the filter is looking at as a grid</td>
+    <td>Standard convolution modeled in a different way</td>
+  </tr>
+</table>
+
+In deformable convolutions, we introduce a grid R that is augmented by offsets $\Delta p_{n}$. This essentially means that the grid R becomes irregular and grid boxes shift ever so slightly. Understand that what is shifted is not the filter, it is the fields that the filter looks at, specifically, the pixel value by which the filter weights are multiplied.
+
+<p align="center">
+  <img src="https://miro.medium.com/v2/resize:fit:1400/format:webp/1*l3zG29qGdwOmCB8ylU6yeA.png" alt="deformable_grid" height='400'>
+</p>
+
+The numerical value of a pixel results from the combination (by means of bilinear interpolation) of several nearby pixels, depending on the offset applied to it. Let's see how:
+
+<p align="center">
+  <img src="https://miro.medium.com/v2/resize:fit:2000/format:webp/1*dTpnDmDoczUqgqZMnGUgUQ.png" alt="value_of_offset_pixel" height='400'>
+</p>
+
+Brief explanation about the example (stolen from [here](https://medium.com/@alejandro.itoaramendia/deformable-convolutional-networks-a-complete-guide-eadd9f1f8ce2)):
+- In the image above, there are four pixels with their values shown.
+- In green, an offset pixel **p** with a fractional location is shown. Note that **p's** original pixel location is **not important** as bilinear interpolation depends only on surrounding pixels.
+- We must use the **same reference point** for each pixel when measuring the **offset distance** between pixels. In this example, I chose the top left-hand corner of each pixel (other points such as top right, bottom left or centre, could have also been chosen).
+- $\mathbf{G(q, p) = 0}$ for all pixels not in the offset pixel’s immediate surrounding. This is because $\mathbf{g(a, b) = max(0, 1 - |a - b|) = 0 as 1 - |a - b| < 0}$ for all pixels **q** further that one pixel length from the offset pixel **p**. This is why we **only use four pixels** for bilinear interpolation.
+- Substituting all the values gives us an approximate pixel value of 5, which makes sense if we look at it visually.
+
+The visual implementation looks like this:
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f73eaa83-efc6-4632-8e97-81929ef06e02" alt="deformable_conv_pipeline" height='400'>
+</p>
+
+How is this implemented in code? Don't worry (fortunately) they already did, if you want to experiment with this type of convolution you can find its implementation in [Pytorch](https://pytorch.org/vision/main/generated/torchvision.ops.deform_conv2d.html):
+
+```python
+torchvision.ops.deform_conv2d(input: Tensor, offset: Tensor, weight: Tensor, bias: Optional[Tensor] = None, stride: Tuple[int, int] = (1, 1), padding: Tuple[int, int] = (0, 0), dilation: Tuple[int, int] = (1, 1), mask: Optional[Tensor] = None)
+```
 
 # Pooling
 
@@ -252,7 +309,7 @@ A key issue with traditional convolutions is their inability to adapt to geometr
 - https://blog.paperspace.com/vgg-from-scratch-pytorch/ (vgg)
 - https://arxiv.org/abs/1409.1556 (vgg)
 - https://www.youtube.com/watch?v=C86ZXvgpejM (inception) -> reduced computational cost
-- https://www.youtube.com/watch?v=gKCuWBpg1bU&list=PLWzLQn_hxe6YL-9JiKwIZqIuB8jliA-Fs&index=11 (resnet)
+- https://www.youtube.com/watch?v=gKCuWBpg1bU&list=PLWzLQn_hxe6YL-9JiKwIZqIuB8jliA-Fs&index=11 (resnet) -> vanishing gradient
 - https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7780459 (resnet)
 - https://towardsdatascience.com/review-xception-with-depthwise-separable-convolution-better-than-inception-v3-image-dc967dd42568 (xception)
 
