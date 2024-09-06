@@ -95,7 +95,7 @@ torch.nn.Conv2d(in_channels, out_channels, kernel_size, stride=1, padding=0, dil
 As you are curious you may have wondered what `in_channels`, `out_channels`, `dilation`, `groups`, `bias` mean (`device` and `dtype` are related to the hardware and data type with which the computation will be performed, so we will not deal with them). So, I would like to welcome you to true convolution, the one that allows us to classify puppies in images, tell us in which pixels a person is located, detect objects and even classify breast cancer ;).
 
 <p align="center">
-  <img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/convolution-animation-3x3-kernel.gif" alt="image_with_all_parameters" height='400'>
+  <img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/convolution-animation-3x3-kernel.gif" alt="true_convolution" height='400'>
 </p>
 
 I strongly recommend you to watch the explanations of the following [channel](https://www.youtube.com/@animatedai/videos), they are extremely valuable to understand these concepts. 
@@ -297,12 +297,78 @@ torchvision.ops.deform_conv2d(input: Tensor, offset: Tensor, weight: Tensor, bia
 
 # Pooling
 
-- https://medium.com/@Suraj_Yadav/in-depth-knowledge-of-convolutional-neural-networks-b4bfff8145ab
+All that this layer does is reduce the amount of computing power needed to process the data. This is accomplished by further reducing the size of the featured matrix. In this layer, we are attempting to isolate the most important properties of a small neighborhood [[13](https://medium.com/@Suraj_Yadav/in-depth-knowledge-of-convolutional-neural-networks-b4bfff8145ab)].
+
+There are two types of widely used pooling in CNN layer:
+
+- **Max Pooling**: is merely a rule that takes the maximum of a region, and it is useful for moving forward with the most significant aspects of a picture. The max pooling algorithm chooses the pixels in an image that are the brightest. It comes in handy in situations in which the background of the image is dark and we are only interested in the pixels that are bright in the image.
+
+- **Average Pooling**: Unlike Max Pooling, which removes all non-essential parts from a block or pool, Average Pooling keeps significant information about the “less important” aspects. However, unlike Maximizing your pooling, Average Pooling doesn’t simply discard them. Any situation in which this kind of information might be helpful could benefit from knowing this information.
+
+<table style="width:100%; table-layout:fixed;" align="center">
+  <tr>
+    <td><img src="https://miro.medium.com/v2/resize:fit:720/format:webp/1*fXxDBsJ96FKEtMOa9vNgjA.gif" alt="max_and_avg_pool" height="400"></td>
+    <td><img src="https://miro.medium.com/v2/resize:fit:720/format:webp/1*ypIfJX7iWX6h6Kbkfq85Kg.png" alt="max_vs_avg_pool" height="400"></td>
+  </tr>
+  <tr>
+    <td>Visual example of both types</td>
+    <td>Comparison of how they affect</td>
+  </tr>
+</table>
+
+Images are taken from [here](https://pub.towardsai.net/introduction-to-pooling-layers-in-cnn-dafe61eabe34). Both are also implemented in Pytorch ([max](https://pytorch.org/docs/stable/generated/torch.nn.MaxPool2d.html), [average](https://pytorch.org/docs/stable/generated/torch.nn.AvgPool2d.html))! Those in the GIF on the left are implemented as follows:
+
+```python
+torch.nn.MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, return_indices=False, ceil_mode=False)
+torch.nn.AvgPool2d(kernel_size=2, stride=2, padding=0, dilation=1, return_indices=False, ceil_mode=False)
+```
+
+## Global Pooling Layers:
+
+Global Pooling Layers often replace the classifier’s fully connected or Flatten layer. The model instead ends with a convolutional layer that produces as many feature maps as there are target classes and performs global average pooling on each of the feature maps to combine each feature map into a single value [[14](https://pub.towardsai.net/introduction-to-pooling-layers-in-cnn-dafe61eabe34)].
+
+<p align="center">
+  <img src="https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F2380649%2F92fb3e20327f430f25e844b4f6855d75%2Fglobal_average_pooling.png?generation=1597863103042113&alt=media" alt="global_average_pooling" height='400'>
+</p>
+
+In the image, 'd' is equal to the number of channels. The word 'GAP' in the image refers to **G**lobal **A**verage **P**ooling, although it can also be implemented with Max, i.e. 'GMP'. As usual, they are also implemented in Pytorch! ([GAP](https://pytorch.org/docs/master/generated/torch.nn.AdaptiveAvgPool2d.html#torch.nn.AdaptiveAvgPool2d), [GMP](https://pytorch.org/docs/master/generated/torch.nn.AdaptiveMaxPool2d.html#torch.nn.AdaptiveMaxPool2d)).
 
 # Encoder
 
-- https://poloclub.github.io/cnn-explainer/ (brutal demo)
-- start with mention https://doi.org/10.1109/5.726791 LeNet
+## Play with a demo
+
+First I would like you to start playing with the following [simulator](https://poloclub.github.io/cnn-explainer/), it is quite good and maybe it will help you to better understand the concepts that we reviewed in the previous sections, if you do not understand it at first you can see the following [tutorial](https://www.youtube.com/watch?v=HnWIHWFbuUQ) that is at the end of its page.
+
+## History
+
+Let's start with a bit of history. The first widely recognized convolutional neural network (CNN) that (to my knowledge) was designed is [LeNet](https://www.researchgate.net/publication/2985446_Gradient-Based_Learning_Applied_to_Document_Recognition), created by Yann LeCun in the late 1980s. It was one of the earliest neural networks to use **convolution** and **pooling** layers, paving the way for modern deep learning applications in image recognition. 
+
+<p align="center">
+  <img src="https://camo.githubusercontent.com/f997f4eaf9d856b1b90de519e1920cf3cb05f5a3bbc6b1d830e80524fb526af6/68747470733a2f2f63646e2d696d616765732d312e6d656469756d2e636f6d2f6d61782f313230302f312a315449316147425a3464796252365f5f444939647a412e706e67" alt="lenet_5" height='400'>
+</p>
+
+I am sure that after having reviewed the initial concepts, you are not so lost when looking at the architecture. Maybe you are wondering what are the **feature maps**. **Feature map** and **activation map** mean exactly the same thing. It is called an activation map because it is a mapping that corresponds to the activation of different parts of the image, and also a feature map because it is also a mapping of where a certain kind of feature is found in the image [[15](https://stats.stackexchange.com/questions/291820/what-is-the-definition-of-a-feature-map-aka-activation-map-in-a-convolutio)].
+
+If we look again at the animation that I like so much of the convolution, exactly the **feature maps** are that three-dimensional aquamarine cube through which the filters will be convolved. The same way, the rainbow cube that comes out after applying the convolutions is a **feature map**.
+
+<p align="center">
+  <img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/convolution-animation-3x3-kernel.gif" alt="true_convolution" height='400'>
+</p>
+
+As you can see from the LeNet architecture and the convolution animation, as convolutions are made, the dimension of the features (i.e. the number of channels) increases while the height and width of the features decreases. In other words, what is happening there is that the image information is being **encoded**. 
+
+LeNet's main limitations were due to computational power, as it relied on CPUs for training. This restricted its ability to process larger datasets or complex images efficiently. But LeCun did not give up and in 2012 designed an architecture quite similar to LeNet, but with the difference that its computations were computed on 2 GPUs (yes!, parallelization). This architecture is called [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) and was a breakthrough that used convolutional nets to almost halve the error rate for object recognition, and precipitated the rapid adoption of deep learning by the computer vision community [[16](https://hal.science/hal-04206682/document)].
+
+<p align="center">
+  <img src="https://iq.opengenus.org/content/images/2019/01/alexnet1.jpg" alt="alexnet" height='400'>
+</p>
+
+You may think that the image was cropped, but no, this is how it was placed in the original paper.
+
+## We need to going deeper
+
+The features found in deeper layers of a CNN are high level features because they have a lot of information at the image depth level, but very low information at the spatial level, while the features found in initial layers are low level features because they have very low information at the depth level, but are quite rich with spatial information.
+
 - https://bouzouitina-hamdi.medium.com/alexnet-imagenet-classification-with-deep-convolutional-neural-networks-d0210289746b (alexnet)
 - https://github.com/dansuh17/alexnet-pytorch (alexnet)
 - https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf (alexnet)
@@ -329,5 +395,7 @@ torchvision.ops.deform_conv2d(input: Tensor, offset: Tensor, weight: Tensor, bia
 
 # Autoencoder
 
+- https://www.analyticsvidhya.com/blog/2021/06/autoencoders-a-gentle-introduction/ (i like the image)
+- https://en.wikipedia.org/wiki/Autoencoder (i like the image too)
 - https://www.youtube.com/watch?v=IHq1t7NxS8k
 - https://arxiv.org/abs/1505.04597
