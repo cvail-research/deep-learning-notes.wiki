@@ -189,7 +189,7 @@ To contribute something (because the video is great), the two-group convolution 
 torch.nn.Conv2d(in_channels=8, out_channels=8, kernel_size=3, stride=1, padding=0, dilation=1, groups=2)
 ```
 
-The main purpose of doing this is to reduce the computational complexity (in the [Encoder](https://github.com/semilleroCV/deep-learning-notes/wiki/Module-2#encoder) we will study why) of performing such deep operations.
+The main purpose of doing this is to reduce the computational complexity (in the [Encoder](https://github.com/semilleroCV/deep-learning-notes/wiki/Module-2#the-problem-with-going-deeper-with-convolutions) we will study why) of performing such deep operations.
 
 ### Depthwise Convolution
 
@@ -335,6 +335,8 @@ In the image, 'd' is equal to the number of channels. The word 'GAP' in the imag
 
 # Encoder
 
+**Summary:** an encoder is an architecture that allows us to encode or process the input data (images) and transform it into a different representation.
+
 ## Play with a demo
 
 First I would like you to start playing with the following [simulator](https://poloclub.github.io/cnn-explainer/), it is quite good and maybe it will help you to better understand the concepts that we reviewed in the previous sections, if you do not understand it at first you can see the following [tutorial](https://www.youtube.com/watch?v=HnWIHWFbuUQ) that is at the end of its page.
@@ -357,34 +359,147 @@ If we look again at the animation that I like so much of the convolution, exactl
 
 As you can see from the LeNet architecture and the convolution animation, as convolutions are made, the dimension of the features (i.e. the number of channels) increases while the height and width of the features decreases. In other words, what is happening there is that the image information is being **encoded**. 
 
-LeNet's main limitations were due to computational power, as it relied on CPUs for training. This restricted its ability to process larger datasets or complex images efficiently. But LeCun did not give up and in 2012 designed an architecture quite similar to LeNet, but with the difference that its computations were computed on 2 GPUs (yes!, parallelization). This architecture is called [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) and was a breakthrough that used convolutional nets to almost halve the error rate for object recognition, and precipitated the rapid adoption of deep learning by the computer vision community [[16](https://hal.science/hal-04206682/document)].
+LeNet's main limitations were due to computational power, as it relied on CPUs for training. This restricted its ability to process larger datasets or complex images efficiently. But the Deep Learning community did not give up and in 2012 Alex Krizhevsky et al. designed an architecture quite similar to LeNet, but with the difference that its computations were computed on 2 GPUs (yes!, parallelization). This architecture is called [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) and was a breakthrough that used convolutional nets to almost halve the error rate for object recognition, and precipitated the rapid adoption of deep learning by the computer vision community [[16](https://hal.science/hal-04206682/document)].
 
 <p align="center">
   <img src="https://iq.opengenus.org/content/images/2019/01/alexnet1.jpg" alt="alexnet" height='300'>
 </p>
 
-You may think that the image was cropped, but no, this is how it was originally included in the paper.
+You may think that the image was cropped, but no, this is how it was originally included in the paper. You can find an implementation from scratch in Pytorch [here](https://github.com/dansuh17/alexnet-pytorch), an explanation [here](https://bouzouitina-hamdi.medium.com/alexnet-imagenet-classification-with-deep-convolutional-neural-networks-d0210289746b) and even a video in Spanish [here](https://www.youtube.com/watch?v=X5tHmgnwy_Q).
 
 ## We need to going deeper
 
-The features found in deeper layers of a CNN are high level features because they have a lot of information at the image depth level, but very low information at the spatial level, while the features found in initial layers are low level features because they have very low information at the depth level, but are quite rich with spatial information.
+There are also significant differences between AlexNet and LeNet. First, AlexNet is much **deeper** than the comparatively small LeNet-5. AlexNet consists of eight layers: five convolutional layers, two fully connected hidden layers, and one fully connected output layer. Second, AlexNet used the ReLU instead of the sigmoid as its activation function [[17](https://d2l.ai/chapter_convolutional-modern/alexnet.html#alexnet)].
 
-- https://bouzouitina-hamdi.medium.com/alexnet-imagenet-classification-with-deep-convolutional-neural-networks-d0210289746b (alexnet)
-- https://github.com/dansuh17/alexnet-pytorch (alexnet)
-- https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf (alexnet)
-- https://blog.paperspace.com/vgg-from-scratch-pytorch/ (vgg)
-- https://arxiv.org/abs/1409.1556 (vgg)
-- https://www.youtube.com/watch?v=C86ZXvgpejM (inception) -> reduced computational cost
-- https://www.youtube.com/watch?v=gKCuWBpg1bU&list=PLWzLQn_hxe6YL-9JiKwIZqIuB8jliA-Fs&index=11 (resnet) -> vanishing gradient
-- https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7780459 (resnet)
-- https://towardsdatascience.com/review-xception-with-depthwise-separable-convolution-better-than-inception-v3-image-dc967dd42568 (xception)
+That's when VGG appears, [Simonyan and Zisserman (2014)](https://arxiv.org/abs/1409.1556) published the paper _**"Very Deep** Convolutional Networks for Large-Scale Image Recognition"_. 
+
+> Our main contribution is a thorough evaluation of networks of increasing depth using an architecture with very small (3x3) convolution filters, which shows that a significant improvement on the prior-art configurations can be achieved by pushing the depth to 16-19 weight layers.
+
+<p align="center">
+  <img src="http://dy199-124.ust.hk/udacity/%5BFreeCoursesOnline.Me%5D%20Udacity%20-%20Computer%20Vision%20Nanodegree%20v1.0.0/Part%2001-Module%2001-Lesson%2006_CNN%20Layers%20and%20Feature%20Visualization/img/vgg-16.png" alt="vgg_16" height='400'>
+</p>
+
+You may wonder why this architecture is important, well, basically they showed that **depth of representation is beneficial** for classification accuracy, and that state-of-the-art performance on the [ImageNet](https://ieeexplore.ieee.org/document/5206848) challenge dataset can be achieved using a conventional ConvNet architecture (LeCun et al., 1989; Krizhevsky et al., 2012) with substantially **greater depth**.
+
+> Our results yet again confirm the importance of depth in visual representations.
+
+And I want you to keep the phrase '**depth in visual representations**' because it's the key. Depth in visual representations is another way of saying '**encoded information**' or '**high level features**'. The features found in **deeper layers** of a CNN are **high level features** because they have a lot of information at the image depth level, but very low information at the spatial level, while the features found in **initial layers** are **low level features** because they have very low information at the depth level, but are quite rich with spatial information.
+
+<p align="center">
+  <img src="https://miro.medium.com/v2/resize:fit:720/format:webp/1*bIY_8FE7dJaGk1kjU7iVSg.png" alt="high_vs_low_features" height='400'>
+</p>
+
+* **Low-level/Primitive features:** extract edges & lines of the images. These are primitive feature extractors (filters) which pick up minor details of the image like lines , curves & dots.
+* **Higher-Level features:** depict complex patterns which resemble parts of objects in images which tend to be a unique trait of for that class(object), which contributes to classification score for that class as well.
+
+<table style="width:100%; table-layout:fixed;" align="center">
+  <tr>
+    <td><img src="https://miro.medium.com/v2/resize:fit:720/format:webp/1*2MUKuzxJYPfcqGzt_C2gcA.jpeg" alt="tesla" height="400"></td>
+    <td><img src="https://github.com/user-attachments/assets/5a7910e7-9f33-435d-9c20-8244c31d2cb5" alt="low_level_features" height="400"></td>
+    <td><img src="https://github.com/user-attachments/assets/fcd3a5df-c922-49f4-a7ad-9c9929c7b064" alt="high_level_features" height="400"></td>
+  </tr>
+  <tr>
+    <td>Tesla model S</td>
+    <td>Low level features</td>
+    <td>Higher level features</td>
+  </tr>
+</table>
+
+Here, **low level feature maps** are from the initial layers of VGG16 network trained on ImageNet dataset. The primitive features horizontal, vertical & 45⁰ lines help depict the shape of the car’s body. And **high feature maps** are from the higher layers of VGG16, the images might be difficult to comprehend, but by looking closer at the image on the right we notice details such as the windows, the tires etc. [[18](https://medium.com/analytics-vidhya/the-world-through-the-eyes-of-cnn-5a52c034dbeb)].
+
+In the following [link](https://www.youtube.com/watch?v=ACmuBbuXn20) you can find an explanation of the [implementation](https://blog.paperspace.com/vgg-from-scratch-pytorch/) of this network from scratch in Pytorch.
+
+To conclude, **an encoder is an architecture that allows us to encode or process the input data (images) and transform it into a different representation**. 
+
+## The problem with Going Deeper with Convolutions
+
+### Computational cost
+
+Something I haven't told you is that as the number of layers in a convolutional neural network increases, so does the number of parameters to learn, and that translates into higher computational cost and longer training times (and life is too short to just watch a network train).
+
+LeNet-5, designed for digit recognition, had about 60,000 parameters, making it a relatively small network. AlexNet, had 62 million parameters. VGG-16, significantly increased the number of parameters to 138 million. The images in the following table were taken from [here](https://www.researchgate.net/publication/351333148_Introspective_analysis_of_convolutional_neural_networks_for_improving_discrimination_performance_and_feature_visualisation) and [here](https://towardsdatascience.com/the-w3h-of-alexnet-vggnet-resnet-and-inception-7baaaecccc96).
+
+<table style="width:100%; table-layout:fixed;" align="center">
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/9c479ad8-9454-45ef-96f1-3b94c5c517b8" alt="number_of_parameters_lenet_5" width="400"></td>
+    <td><img src="https://miro.medium.com/v2/resize:fit:720/format:webp/1*vXBvV_Unz3JAxytc5iSeoQ.png" alt="number_of_parameters_alexnet" width="400"></td>
+    <td><img src="https://miro.medium.com/v2/resize:fit:720/format:webp/1*1gA7d9svzp_jRHPsyy63Iw.png" alt="number_of_parameters_vgg16" width="400"></td>
+  </tr>
+  <tr>
+    <td>LeNet-5 number of parameters</td>
+    <td>AlexNet number of parameters</td>
+    <td>VGG-16 number of parameters</td>
+  </tr>
+</table>
+
+This is when a paper literally called _“Going Deeper with Convolutions”_ ([Szegedy et al., 2014](https://arxiv.org/abs/1409.4842)) appears. A paper in which they studied how to reduce the computational cost of CNNs without reducing the depth of the networks. The basic idea is to apply a 1x1 convolution before applying any other operation (3x3, 5x5 or pooling) and this reduces by a factor of 10 the computational cost, you can watch the following [video](https://www.youtube.com/watch?v=C86ZXvgpejM) where Andrew Ng explains it very well.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e8fea871-34b7-4de4-8a6c-c7e2362b97a3" alt="inception_module" height='400'>
+</p>
+
+The Pytorch [implementation](https://github.com/semilleroCV/deep-learning-notes/blob/main/notebooks/architectures/inceptionv1.ipynb) of this network can be found in our repository 🥳!
+
+A little later, [Chollet (2016)](https://arxiv.org/abs/1610.02357) proposed an **extreme** version of Inception V3, called [Xception](https://towardsdatascience.com/review-xception-with-depthwise-separable-convolution-better-than-inception-v3-image-dc967dd42568), which applied a stronger hypothesis than Inception and used techniques such as **residual connections**.
+
+> Would it be reasonable to make a much stronger hypothesis than the Inception hypothesis, and assume that cross-channel correlations and spatial correlations can be mapped completely separately?
+
+<table style="width:100%; table-layout:fixed;" align="center">
+  <tr>
+    <td><img src="https://miro.medium.com/v2/resize:fit:720/format:webp/1*J8dborzVBRBupJfvR7YhuA.png" alt="xception_module" height="400"></td>
+    <td><img src="https://vitalab.github.io/article/images/xception/architecture.png" alt="xception_architecture" height="400"></td>
+  </tr>
+  <tr>
+    <td>Xception module</td>
+    <td>The Xception architecture</td>
+  </tr>
+</table>
+
+The Pytorch [implementation](https://github.com/semilleroCV/deep-learning-notes/blob/main/notebooks/architectures/xception.ipynb) of this network can also be found in our repository 🥳!
+
+### Vanishing Gradient and Residual Connections
+
+When I talked about Xception I mentioned **residual connections**. For you to understand what they are first you must understand what they are for. In this [video](https://www.youtube.com/watch?v=qhXZsFVxGKo), Andrew Ng explains it much better. 
+
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/ResBlock.png" alt="residual_connection" height='400'>
+</p>
+
+When a network becomes deeper, gradients, which are used to update weights by algorithms such as SGD or Adam, can get so small (**vanishing**) that layers near the input do not learn properly, or they can get too large (**exploding**), leading to unstable updates. **Residual connections** allow information to skip some layers, improving gradient flow and ensuring that all layers can learn. This helps prevent gradients from **disappearing or exploding**, allowing for efficient training of deep networks such as Xception.
+
+<p align="center">
+  <img src="https://miro.medium.com/v2/resize:fit:1400/1*EGWeyCcqVokP-XllKyPvVg.gif" alt="vanishing_and_exploiding_gradient" height='400'>
+</p>
+
+Residual connections were first introduced in the computer vision community by [He et al. (2015)](https://arxiv.org/abs/1512.03385) in ResNet. You can find an explanation of the paper and its implementation in Pytorch and in Spanish [here](https://www.youtube.com/watch?v=gKCuWBpg1bU&list=PLWzLQn_hxe6YL-9JiKwIZqIuB8jliA-Fs&index=12), thanks Pepe Cantoral.
 
 # Decoder
 
-## Upsample
+You might have already explored how convolutions help us extract features from images. But what if we need to generate or reconstruct images instead of just analyzing them? This is where decoders come into play, especially in tasks like image segmentation and generative models (e.g., GANs).
+
+image here
+
+In this section, we'll dive into the fundamental operations used in decoders: **upsampling**, **transposed convolutions**, and pixel shuffle. These are the building blocks for upscaling **feature maps back into images**.
+
+## Upsampling
+
+When decoding, one of the most important tasks is to **increase the size** of our feature maps. Upsampling is exactly that — it's the process of increasing the spatial dimensions of a feature map.
+
+```python
+torch.nn.Upsample(scale_factor=2, mode='nearest')
+```
 
 - https://pytorch.org/docs/stable/generated/torch.nn.Upsample.html
+
 ## ConvTranspose2d
+
+Now, imagine if we could reverse the process of convolution. It takes a small feature map and expands it into a larger output by reversing the convolution operation.
+
+Just like in regular convolutions, we have parameters like in_channels and out_channels, but in transposed convolutions, the operation results in increased spatial dimensions.
+
+```python
+torch.nn.ConvTranspose2d(in_channels=64, out_channels=32, kernel_size=3, stride=2, padding=1, output_padding=1)
+```
 
 - https://towardsdatascience.com/what-is-transposed-convolutional-layer-40e5e6e31c11
 
@@ -392,9 +507,13 @@ The features found in deeper layers of a CNN are high level features because the
 
 - https://github.com/semilleroCV/deep-learning-notes/blob/main/notebooks/modules/pixel-shuffle.ipynb
 - https://www.youtube.com/watch?v=FqRYbnKXjhE
+- https://animatedai.github.io/#pixel-shuffle (animation)
 
 # Autoencoder
 
+The U-Net architecture stands out as one of the most significant contributions in the evolution of deep learning models, especially for tasks involving image segmentation. Originally proposed for biomedical image segmentation. This design has proven effective for tasks requiring both detailed localization and global context understanding, such as image reconstruction and segmentation.
+
+- https://medium.com/@ahmadsabry678/a-perfect-guide-to-understand-encoder-decoders-in-depth-with-visuals-30805c23659b (i like the image)
 - https://www.analyticsvidhya.com/blog/2021/06/autoencoders-a-gentle-introduction/ (i like the image)
 - https://en.wikipedia.org/wiki/Autoencoder (i like the image too)
 - https://www.youtube.com/watch?v=IHq1t7NxS8k
