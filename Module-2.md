@@ -360,10 +360,10 @@ As you can see from the LeNet architecture and the convolution animation, as con
 LeNet's main limitations were due to computational power, as it relied on CPUs for training. This restricted its ability to process larger datasets or complex images efficiently. But LeCun did not give up and in 2012 designed an architecture quite similar to LeNet, but with the difference that its computations were computed on 2 GPUs (yes!, parallelization). This architecture is called [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) and was a breakthrough that used convolutional nets to almost halve the error rate for object recognition, and precipitated the rapid adoption of deep learning by the computer vision community [[16](https://hal.science/hal-04206682/document)].
 
 <p align="center">
-  <img src="https://iq.opengenus.org/content/images/2019/01/alexnet1.jpg" alt="alexnet" height='400'>
+  <img src="https://iq.opengenus.org/content/images/2019/01/alexnet1.jpg" alt="alexnet" height='300'>
 </p>
 
-You may think that the image was cropped, but no, this is how it was placed in the original paper.
+You may think that the image was cropped, but no, this is how it was originally included in the paper.
 
 ## We need to going deeper
 
