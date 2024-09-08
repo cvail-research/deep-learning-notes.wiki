@@ -13,7 +13,7 @@ Now, realize that this matrix is the first function of our equation. Consequentl
   <img src="https://github.com/user-attachments/assets/0751d46a-8983-4cbb-9d0e-5cb7f00571dd" alt="famous kernels" style="max-width: 100%; height: auto;">
 </p>
 
-Design of kernels is based on high levels mathematics. There, now that we have our two functions, you may wonder how they operate so that one maps to the other and we get the new function (a blurred image, with the edges highlighted, sharpened, etc.), well instead of trying to explain it, see for yourself: 
+Design of kernels is based on high levels mathematics. There, now that we have our two functions, you may wonder how they operate so that one maps to the other and we get the new function (a blurred image or with the edges highlighted or sharpened, etc.), well instead of trying to explain it, see for yourself: 
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/2f424b57-c7b9-408c-947a-ef17cf75cec8" alt="2D_Convolution_Animation" style="max-width: 100%; height: auto;">
@@ -485,7 +485,18 @@ In this section, we'll dive into the fundamental operations used in decoders: **
 
 ## Upsampling
 
-When decoding, one of the most important tasks is to **increase the size** of our feature maps. Upsampling is exactly that — it's the process of increasing the spatial dimensions of a feature map.
+When decoding, one of the most important tasks is to **increase the size** of our feature maps. Upsampling is exactly that — it's the process of increasing the spatial dimensions of a feature map. The following images were taken from [here](https://kharshit.github.io/blog/2019/02/15/autoencoder-downsampling-and-upsampling) and [here](https://machinethink.net/blog/coreml-upsampling/).
+
+<table style="width:100%; table-layout:fixed;" align="center">
+  <tr> 
+    <td><img src="https://machinethink.net/images/coreml-upsampling/Bilinear.jpg" alt="bilinear_upsamping" height="300"></td>
+    <td><img src="https://kharshit.github.io/img/upsampling1.png" alt="nearest_upsampling" height="300"></td>
+  </tr>
+  <tr>
+    <td>Bilinear Upsampling</td>
+    <td>Upsampling with Nearest Neighbor aka Unpooling</td>
+  </tr>
+</table>
 
 In PyTorch, upsampling is built into the [torch.nn.Upsample](https://pytorch.org/docs/stable/generated/torch.nn.Upsample.html) class representing a layer called Upsample that can be added to your neural network. The Upsample layer is made available in the following way:
 
@@ -524,11 +535,21 @@ Implementing a transposed convolutional layer can be better explained as a 4 ste
   <img src="https://miro.medium.com/v2/resize:fit:4800/format:webp/1*54-7typHLLXhdvAhlku9SQ.png" alt="transposed_conv_pipeline" height='250'>
 </p>
 
-```python
-torch.nn.ConvTranspose2d(in_channels=64, out_channels=32, kernel_size=3, stride=2, padding=1, output_padding=1)
-```
+In PyTorch, the [torch.nn.ConvTranspose2d](https://pytorch.org/docs/stable/generated/torch.nn.ConvTranspose2d.html) class represents a transposed convolutional layer. You can include it in your models as follows:
 
-- https://towardsdatascience.com/what-is-transposed-convolutional-layer-40e5e6e31c11
+```python
+torch.nn.ConvTranspose2d(in_channels, out_channels, kernel_size, stride=1, padding=0, output_padding=0, groups=1, bias=True, dilation=1, padding_mode='zeros')
+```
+I will assume that if you are already here you should understand what each parameter means, they are the same as the [Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html), there is only one new `output_padding` that handles ambiguities when the stride is greater than one, ensuring the output shape is as desired. 
+
+The animations below explain the working of convolutional layers for different values of stride and padding (find more [here](https://github.com/vdumoulin/conv_arithmetic/tree/master)).
+
+<table style="width:100%; table-layout:fixed;" align="center">
+  <tr> 
+    <td><img src="https://miro.medium.com/v2/resize:fit:640/format:webp/1*SpxCUPzNfb9C8TiAcrRr5A.gif" alt="convtranspose_s1_p0" height="300"></td>
+    <td><img src="https://miro.medium.com/v2/resize:fit:640/format:webp/1*WaBzh5OkmD-9EBLy5aXiug.gif" alt="convtranspose_s2_p0" height="300"></td>
+  </tr>
+</table>
 
 ## Pixel Shuffle
 
