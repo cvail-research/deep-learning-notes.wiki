@@ -323,7 +323,7 @@ torch.nn.MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, return_indice
 torch.nn.AvgPool2d(kernel_size=2, stride=2, padding=0, dilation=1, return_indices=False, ceil_mode=False)
 ```
 
-## Global Pooling Layers:
+## Global Pooling Layers
 
 Global Pooling Layers often replace the classifier’s fully connected or Flatten layer. The model instead ends with a convolutional layer that produces as many feature maps as there are target classes and performs global average pooling on each of the feature maps to combine each feature map into a single value [[14](https://pub.towardsai.net/introduction-to-pooling-layers-in-cnn-dafe61eabe34)].
 
