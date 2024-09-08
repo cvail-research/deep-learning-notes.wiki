@@ -553,16 +553,61 @@ The animations below explain the working of convolutional layers for different v
 
 ## Pixel Shuffle
 
-- https://github.com/semilleroCV/deep-learning-notes/blob/main/notebooks/modules/pixel-shuffle.ipynb
-- https://www.youtube.com/watch?v=FqRYbnKXjhE
-- https://animatedai.github.io/#pixel-shuffle (animation)
+This layer is useful for upsampling without transposed convolutional layers, we can do the upsampling inside a network with normal convolution layers followed by a pixell shuffle layer. This is useful for super resolution tasks. This layer was proposed by [Shi et al. (2016)](https://arxiv.org/abs/1609.05158), for the task of [super-resolution](https://en.wikipedia.org/wiki/Super-resolution_imaging).
+
+Again, I recommend you review Animated AI's animations and their [explanation](https://www.youtube.com/watch?v=FqRYbnKXjhE) of the module. Likewise, I place the animation here to have it at hand.
+
+<p align="center">
+  <img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/pixel-shuffle-2x2-shuffle.gif?raw=true" alt="pixel_shuffle" height='400'>
+</p>
+
+What you have just seen is pixel shuffle, but the interesting thing about this module is that we can return, yes, unshuffle, this is how it looks (additionally I place the complete animation).
+
+<table style="width:100%; table-layout:fixed;" align="center">
+  <tr> 
+    <td><img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/pixel-shuffle-2x2-unshuffle.gif?raw=true" alt="pixel_unshuffle" height="300"></td>
+    <td><img src="https://github.com/animatedai/animatedai.github.io/blob/main/media/pixel-shuffle-2x2-loop.gif?raw=true" alt="pixel_shuffle_loop" height="300"></td>
+  </tr>
+  <tr>
+    <td>2x2 Pixel Unshuffle</td>
+    <td>2x2 Pixel Shuffle/Unshuffle Loop</td>
+  </tr>
+</table>
+
+This module has already been implemented by us and the code explanation is available [here](https://github.com/semilleroCV/deep-learning-notes/blob/main/notebooks/modules/pixel-shuffle.ipynb) 🥳! You can also find the [Pytorch](https://pytorch.org/docs/stable/generated/torch.nn.PixelShuffle.html) implementation if you want to use it in one of your networks (also [Unshuffle](https://pytorch.org/docs/stable/generated/torch.nn.PixelUnshuffle.html)).
 
 # Autoencoder
 
-The U-Net architecture stands out as one of the most significant contributions in the evolution of deep learning models, especially for tasks involving image segmentation. Originally proposed for biomedical image segmentation. This design has proven effective for tasks requiring both detailed localization and global context understanding, such as image reconstruction and segmentation.
+The U-Net architecture ([Ronneberger et al., 2015](https://arxiv.org/abs/1505.04597)), originally proposed for biomedical image segmentation, stands out as one of the most significant contributions in the evolution of deep learning models. This design has proven effective for tasks requiring both detailed localization and global context understanding, such as image reconstruction and segmentation.
 
-- https://medium.com/@ahmadsabry678/a-perfect-guide-to-understand-encoder-decoders-in-depth-with-visuals-30805c23659b (i like the image)
-- https://www.analyticsvidhya.com/blog/2021/06/autoencoders-a-gentle-introduction/ (i like the image)
-- https://en.wikipedia.org/wiki/Autoencoder (i like the image too)
-- https://www.youtube.com/watch?v=IHq1t7NxS8k
-- https://arxiv.org/abs/1505.04597
+<p align="center">
+  <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220614121231/Group14.jpg" alt="unet_architecture" height='400'>
+</p>
+
+We also have this architecture implemented in our [repository](https://github.com/semilleroCV/deep-learning-notes/blob/main/notebooks/architectures/unet.ipynb) 🥳! I also provide you with the following two resources where they explain and code the architecture ([Spanish](https://www.youtube.com/watch?v=waIPUsecaaQ), [English](https://www.youtube.com/watch?v=IHq1t7NxS8k), there are a lot more, of course).
+
+U-Net is the **autoencoder** used as a reference by (dare I say) all research. An **autoencoder** learns two functions: an **encoding** function that transforms the input data, and a **decoding** function that recreates the input data from the encoded representation [[20](https://en.wikipedia.org/wiki/Autoencoder)] to recover an output as similar as possible to the original input. This architecture is important because it serves to understand the intuition behind **encoder-decoders** (although encoder-decoders are not the same as autoencoders). All autoencoders are encoder-decoder networks, but not all encoder-decoder networks are autoencoders. The following image is taken from [here](https://medium.com/@ahmadsabry678/a-perfect-guide-to-understand-encoder-decoders-in-depth-with-visuals-30805c23659b).
+
+<p align="center">
+  <img src="https://miro.medium.com/v2/resize:fit:720/format:webp/1*MR6_IaOCoxbXRPuFbIJlUg.jpeg" alt="endocer_decoder" height='400'>
+</p>
+
+**Encoder-decoder:** This is a more general architecture used in tasks where the input is transformed to an output that may not be the same as the original. Here, the encoder takes the input and compresses it into a latent representation, while the decoder expands it to produce an output that may have a different shape. It is even used in applications such as generative models (e.g., [context encoders](https://arxiv.org/abs/1604.07379)) and machine translation (e.g., [transformer](https://arxiv.org/abs/1706.03762)).
+
+<table style="width:100%; table-layout:fixed;" align="center">
+  <tr> 
+    <td><img src="https://machinelearningmastery.com/wp-content/uploads/2019/05/Example-of-the-Context-Encoders-Encoder-Decoder-Model-Architecture.png" alt="context_encoders" height="300"></td>
+    <td><img src="https://github.com/user-attachments/assets/e12b8dff-e866-49dc-b923-18a7f1be3ef0" alt="transformer" height="300"></td>
+  </tr>
+  <tr>
+    <td>Context Encoders</td>
+    <td>Transformer architecture</td>
+  </tr>
+</table>
+
+An excellent explanation of the Transformer architecture starts [here](https://www.youtube.com/watch?v=Bh22yyEJFak&list=PLWzLQn_hxe6Ym2y17FreTcn6robjZ9LMk&index=12).
+
+
+***
+
+This module was built by [@guillepinto](https://github.com/guillepinto), if you have questions, complaints or constructive criticism contact me.
