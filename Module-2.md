@@ -295,7 +295,7 @@ How is this implemented in code? Don't worry (fortunately) they already did, if 
 torchvision.ops.deform_conv2d(input: Tensor, offset: Tensor, weight: Tensor, bias: Optional[Tensor] = None, stride: Tuple[int, int] = (1, 1), padding: Tuple[int, int] = (0, 0), dilation: Tuple[int, int] = (1, 1), mask: Optional[Tensor] = None)
 ```
 
-# Pooling
+# 2.3 Pooling
 
 All that this layer does is reduce the amount of computing power needed to process the data. This is accomplished by further reducing the size of the featured matrix. In this layer, we are attempting to isolate the most important properties of a small neighborhood [[13](https://medium.com/@Suraj_Yadav/in-depth-knowledge-of-convolutional-neural-networks-b4bfff8145ab)].
 
@@ -333,7 +333,7 @@ Global Pooling Layers often replace the classifier’s fully connected or Flatte
 
 In the image, 'd' is equal to the number of channels. The word 'GAP' in the image refers to **G**lobal **A**verage **P**ooling, although it can also be implemented with Max, i.e. 'GMP'. As usual, they are also implemented in Pytorch! ([GAP](https://pytorch.org/docs/master/generated/torch.nn.AdaptiveAvgPool2d.html#torch.nn.AdaptiveAvgPool2d), [GMP](https://pytorch.org/docs/master/generated/torch.nn.AdaptiveMaxPool2d.html#torch.nn.AdaptiveMaxPool2d)).
 
-# 2.3 Encoder
+# 2.4 Encoder
 
 **Summary:** an encoder is an architecture that allows us to encode or process the input data (images) and transform it into a different representation.
 
@@ -473,7 +473,7 @@ When a network becomes deeper, gradients, which are used to update weights by al
 
 Residual connections were first introduced in the computer vision community by [He et al. (2015)](https://arxiv.org/abs/1512.03385) in ResNet. You can find an explanation of the paper and its implementation in Pytorch and in Spanish [here](https://www.youtube.com/watch?v=gKCuWBpg1bU&list=PLWzLQn_hxe6YL-9JiKwIZqIuB8jliA-Fs&index=12), thanks Pepe Cantoral.
 
-# 2.4 Decoder
+# 2.5 Decoder
 
 You might have already explored how convolutions help us extract features from images. But what if we need to generate or reconstruct images instead of just analyzing them? This is where decoders come into play, especially in tasks like image segmentation and generative models (e.g., GANs).
 
@@ -576,7 +576,7 @@ What you have just seen is pixel shuffle, but the interesting thing about this m
 
 This module has already been implemented by us and the code explanation is available [here](https://github.com/semilleroCV/deep-learning-notes/blob/main/notebooks/modules/pixel-shuffle.ipynb) 🥳! You can also find the [Pytorch](https://pytorch.org/docs/stable/generated/torch.nn.PixelShuffle.html) implementation if you want to use it in one of your networks (also [Unshuffle](https://pytorch.org/docs/stable/generated/torch.nn.PixelUnshuffle.html)).
 
-# 2.5 Autoencoder
+# 2.6 Autoencoder
 
 The U-Net architecture ([Ronneberger et al., 2015](https://arxiv.org/abs/1505.04597)), originally proposed for biomedical image segmentation, stands out as one of the most significant contributions in the evolution of deep learning models. This design has proven effective for tasks requiring both detailed localization and global context understanding, such as image reconstruction and segmentation.
 
