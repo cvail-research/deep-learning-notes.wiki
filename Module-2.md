@@ -1,4 +1,4 @@
-# 2D Convolution
+# 2.1 2D Convolution
 [Convolution](https://en.wikipedia.org/wiki/Convolution) is a simple mathematical operation that is fundamental to many common image processing operators [[1](https://medium.com/analytics-vidhya/image-convolution-from-scratch-d99bf639c32a)]. The idea behind convolution is to study how one function when mapped with another function brings out a new modified function. But that's a lot of words for what it really is in practice (when working with images).
 
 We can think of an image as a 2Dimensional matrix containing pixel color values in the range of 0 to 255. 
@@ -90,7 +90,7 @@ torch.nn.Conv2d(in_channels, out_channels, kernel_size, stride=1, padding=0, dil
 - `padding`: controls the amount of padding applied to the input. It can be either a string {‘valid’, ‘same’} or an int / a tuple of ints giving the amount of implicit padding applied on both sides.
 - `padding_mode`: controls with which method we are going to fill the padding
 
-# Convolutions in Neural Networks
+# 2.2 Convolutions in Neural Networks
 
 As you are curious you may have wondered what `in_channels`, `out_channels`, `dilation`, `groups`, `bias` mean (`device` and `dtype` are related to the hardware and data type with which the computation will be performed, so we will not deal with them). So, I would like to welcome you to true convolution, the one that allows us to classify puppies in images, tell us in which pixels a person is located, detect objects and even classify breast cancer ;).
 
@@ -333,7 +333,7 @@ Global Pooling Layers often replace the classifier’s fully connected or Flatte
 
 In the image, 'd' is equal to the number of channels. The word 'GAP' in the image refers to **G**lobal **A**verage **P**ooling, although it can also be implemented with Max, i.e. 'GMP'. As usual, they are also implemented in Pytorch! ([GAP](https://pytorch.org/docs/master/generated/torch.nn.AdaptiveAvgPool2d.html#torch.nn.AdaptiveAvgPool2d), [GMP](https://pytorch.org/docs/master/generated/torch.nn.AdaptiveMaxPool2d.html#torch.nn.AdaptiveMaxPool2d)).
 
-# Encoder
+# 2.3 Encoder
 
 **Summary:** an encoder is an architecture that allows us to encode or process the input data (images) and transform it into a different representation.
 
@@ -367,7 +367,7 @@ LeNet's main limitations were due to computational power, as it relied on CPUs f
 
 You may think that the image was cropped, but no, this is how it was originally included in the paper. You can find an implementation from scratch in Pytorch [here](https://github.com/dansuh17/alexnet-pytorch), an explanation [here](https://bouzouitina-hamdi.medium.com/alexnet-imagenet-classification-with-deep-convolutional-neural-networks-d0210289746b) and even a video in Spanish [here](https://www.youtube.com/watch?v=X5tHmgnwy_Q).
 
-## We need to going deeper
+## We need going deeper
 
 There are also significant differences between AlexNet and LeNet. First, AlexNet is much **deeper** than the comparatively small LeNet-5. AlexNet consists of eight layers: five convolutional layers, two fully connected hidden layers, and one fully connected output layer. Second, AlexNet used the ReLU instead of the sigmoid as its activation function [[17](https://d2l.ai/chapter_convolutional-modern/alexnet.html#alexnet)].
 
@@ -473,7 +473,7 @@ When a network becomes deeper, gradients, which are used to update weights by al
 
 Residual connections were first introduced in the computer vision community by [He et al. (2015)](https://arxiv.org/abs/1512.03385) in ResNet. You can find an explanation of the paper and its implementation in Pytorch and in Spanish [here](https://www.youtube.com/watch?v=gKCuWBpg1bU&list=PLWzLQn_hxe6YL-9JiKwIZqIuB8jliA-Fs&index=12), thanks Pepe Cantoral.
 
-# Decoder
+# 2.4 Decoder
 
 You might have already explored how convolutions help us extract features from images. But what if we need to generate or reconstruct images instead of just analyzing them? This is where decoders come into play, especially in tasks like image segmentation and generative models (e.g., GANs).
 
@@ -576,7 +576,7 @@ What you have just seen is pixel shuffle, but the interesting thing about this m
 
 This module has already been implemented by us and the code explanation is available [here](https://github.com/semilleroCV/deep-learning-notes/blob/main/notebooks/modules/pixel-shuffle.ipynb) 🥳! You can also find the [Pytorch](https://pytorch.org/docs/stable/generated/torch.nn.PixelShuffle.html) implementation if you want to use it in one of your networks (also [Unshuffle](https://pytorch.org/docs/stable/generated/torch.nn.PixelUnshuffle.html)).
 
-# Autoencoder
+# 2.5 Autoencoder
 
 The U-Net architecture ([Ronneberger et al., 2015](https://arxiv.org/abs/1505.04597)), originally proposed for biomedical image segmentation, stands out as one of the most significant contributions in the evolution of deep learning models. This design has proven effective for tasks requiring both detailed localization and global context understanding, such as image reconstruction and segmentation.
 
