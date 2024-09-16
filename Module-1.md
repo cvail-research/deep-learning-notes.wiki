@@ -30,7 +30,7 @@ Unlike supervised learning, which uses labeled data, or unsupervised learning, w
 The perceptron is a simplified model of a biological neuron. In a biological neuron, there is a cell body, dendrites, and an axon. Connections between neurons, known as synapses, allow for communication. When a neuron receives enough stimuli through its dendrites, it becomes excited and sends a signal through its axon. This signal then travels to other neurons connected via synapses. Synaptic signals can be excitatory or inhibitory.
 
 <p align="center">
-  <img src="https://askabiologist.asu.edu/sites/default/files/resources/articles/neuron_anatomy.jpg" alt="image as matrix" style="max-width: 100%; height: auto;">
+  <img src="https://askabiologist.asu.edu/sites/default/files/resources/articles/neuron_anatomy.jpg" alt="biological neuron" style="max-width: 100%; height: auto;">
 </p>
 
 ### Core components of Roseblatt's perceptron:
@@ -42,9 +42,36 @@ The perceptron is a simplified model of a biological neuron. In a biological neu
 * **Learning Algorithm:** The perceptron learns by updating its weights according to the error between the predicted label and the ground-truth label. Rosenblatt's perceptron introduced the perceptron learning rule to guide this learning process.
 
 <p align="center">
-  <img src="https://sunlab.org/teaching/cse6250/spring2024/assets/img/perceptron.9d145786.jpg" alt="image as matrix" style="max-width: 100%; height: auto;">
+  <img src="https://sunlab.org/teaching/cse6250/spring2024/assets/img/perceptron.9d145786.jpg" alt="perceptron" style="max-width: 100%; height: auto;">
 </p>
 
-### Multilayer Perceptrons
+## 1.2.2 Multilayer Perceptrons
 
-Multilayer Perceptrons (MLPs), also known as feedforward neural networks, are the simplest form of deep learning models. Their primary goal is to approximate a function $f^{*}$ that maps an input x to a target label y. For example, in supervised classification, this can be expressed as $y=f^{*}(x)$. A feedforward neural network defines a mapping $y=f^{*}(x,\theta)$
+Multilayer Perceptrons (MLPs), also known as feedforward neural networks, are the simplest form of deep learning models. Their primary goal is to approximate a function $f^{* }$ that maps an input $x$ to a target label $y$. For example, in supervised classification, this can be expressed as $y=f^{* }(x)$. A feedforward neural network defines a mapping $y=f^{*}(x,\theta)$ and learns the value of the network parameters $\theta$ that result in the best function approximation.
+
+Feedforward neural networks can be thought of as a combination of multiple different functions, each of these functions represent what are know as a layer. This lets us describe a neural network in the following form:
+
+$$
+f\left(x \right)=f^{\left(3\right)} \left( f^{\left(2\right)} \left( f^{\left(1\right)} \left(x\right) \right) \right)
+$$
+
+Where $f^{\left(1\right)}$ is the first layer, $f^{\left(2\right)}$ is the second layer, and so on. The depth of the model is determined by the number of functions that make up the network. The first layer is known as the input layer, while the final layer is referred to as the output layer. During the training phase, we want $f(x)$ to match $f^{* }(x)$.
+
+<p align="center">
+  <img src="https://media.licdn.com/dms/image/D5612AQGNjUevxbUE_A/article-cover_image-shrink_720_1280/0/1677211887007?e=2147483647&v=beta&t=cwgMLvP3kROyG-XNVzrNO6mBV52uHeNYLKFjPDcuhUI" alt="feedforward network" style="max-width: 100%; height: auto;">
+</p>
+
+# 1.3 Weight Initialization
+
+Weight initialization is a crucial aspect of training neural networks, significantly impacting the learning process. Proper initialization of weights helps mitigate common issues like vanishing and exploding gradients, which can hinder the training of deep networks.
+
+**Vanishing Gradients:** In deep networks, gradients are used to update the weights during backpropagation. When gradients become too small as they are propagated backward through the layers, it results in minimal weight updates. This problem, known as vanishing gradients, causes the network to learn very slowly or even prevent learning from progressing entirely. This typically occurs in networks with activation functions that squash their input into a small range, such as the sigmoid or hyperbolic tangent (tanh) functions. These functions are prone to the saturation problem, where gradients become nearly zero for large or small input values.
+
+
+**Exploding Gradients:** Conversely, exploding gradients occur when gradients become excessively large during backpropagation. This can lead to unstable updates and cause the network weights to diverge, making training ineffective. Exploding gradients are often observed in deep networks or in networks with large initial weights.
+
+To address these issues, weight initialization strategies are designed to ensure that gradients neither vanish nor explode. Some common approaches include:
+
+* [Xavier (Glorot) Initialization](https://proceedings.mlr.press/v9/glorot10a/glorot10a.pdf): This method initializes weights by drawing from a distribution with zero mean and variance inversely proportional to the number of input and output units. It is particularly effective for activation functions like sigmoid and tanh, as it helps maintain the variance of activations and gradients across layers.
+
+* [He Initialization](https://arxiv.org/pdf/1502.01852v1): Specifically designed for ReLU (Rectified Linear Unit) activation functions, He initialization draws weights from a distribution with variance proportional to the number of input units. This approach helps mitigate the issue of vanishing gradients in networks using ReLU activations.
