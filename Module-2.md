@@ -546,8 +546,8 @@ The animations below explain the working of convolutional layers for different v
 
 <table style="width:100%; table-layout:fixed;" align="center">
   <tr> 
-    <td><img src="https://miro.medium.com/v2/resize:fit:640/format:webp/1*SpxCUPzNfb9C8TiAcrRr5A.gif" alt="convtranspose_s1_p0" height="300"></td>
-    <td><img src="https://miro.medium.com/v2/resize:fit:640/format:webp/1*WaBzh5OkmD-9EBLy5aXiug.gif" alt="convtranspose_s2_p0" height="300"></td>
+    <td><img src="https://miro.medium.com/v2/1*SpxCUPzNfb9C8TiAcrRr5A.gif" alt="convtranspose_s1_p0" height="300"></td>
+    <td><img src="https://miro.medium.com/v2/1*WaBzh5OkmD-9EBLy5aXiug.gif" alt="convtranspose_s2_p0" height="300"></td>
   </tr>
 </table>
 
