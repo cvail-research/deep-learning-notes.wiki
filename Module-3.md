@@ -29,6 +29,11 @@ In practice, online augmentation dominates modern pipelines because it delivers 
 > **Task‑aware rule of thumb:**
 > If colour carries semantic meaning (e.g. fine‑grained species recognition), avoid aggressive colour transforms. If geometry is rigid (e.g. printed digits), large rotations may break label integrity.
 
+
+<div align="center">
+<img width="500" height="500" alt="data_augments" src="https://github.com/user-attachments/assets/d93ad0c6-2ae4-4fde-9306-93b625e56b19" />
+</div>
+
 ### Implementation Code
 
 * **TorchVision**: `torchvision.transforms` ships battle‑tested building blocks—compose them with explicit probabilities for online pipelines.
@@ -43,9 +48,11 @@ Some final comments:
 - combine augmentations **probabilistically** rather than deterministically to avoid overfitting to a fixed pattern.
 - Keep a **clean validation set**—never augment it—so metrics reflect true generalisation.
 
-<img width="500" height="500" alt="data_augments" src="https://github.com/user-attachments/assets/d93ad0c6-2ae4-4fde-9306-93b625e56b19" />
 
-- Batch Normalization
+# Batch Normalization
+
+
+
 - Dropout
 - Prunning
 - Regularization
