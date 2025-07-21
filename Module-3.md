@@ -51,7 +51,70 @@ Some final comments:
 
 # 3.2 Batch Normalization
 
+**Batch Normalization (BN)** is a critical innovation introduced to stabilize and accelerate the training of deep neural networks. Proposed by Sergey Ioffe and Christian Szegedy (2015), it normalizes intermediate activations within each mini-batch during training, ensuring stable gradients and facilitating faster convergence.
 
+At a high level, BN performs two main operations:
+
+1. **Normalization**: Computes the mean (μ) and variance (σ²) of each feature dimension across the batch, then normalizes each feature:
+
+$$
+\hat{x}_i = \frac{x_i - \mu}{\sqrt{\sigma^2 + \epsilon}}
+$$
+
+where $\epsilon$ is a small constant added for numerical stability.
+
+2. **Scaling and Shifting**: Introduces learnable parameters $\gamma$ (scale) and $\beta$ (shift) to restore the representational power lost by normalization:
+
+$$
+y_i = \gamma \hat{x}_i + \beta
+$$
+
+These operations are applied independently to each feature channel, allowing the model to learn the optimal normalization for each dimension.
+
+<div align="center">
+  <!-- Espacio reservado para imagen del algoritmo de Batch Normalization -->
+<img width="544" height="430" alt="1_jTPViestByum2ZZ3jXcmfw" src="https://github.com/user-attachments/assets/9e8c4643-12f1-4a28-b4ae-7e42d799dad6" />
+
+</div>
+
+### Benefits of Batch Normalization
+
+* **Mitigates Internal Covariate Shift:** By reducing distributional changes in intermediate layers, BN stabilizes training dynamics.
+* **Allows Higher Learning Rates:** BN's stabilizing effect permits larger learning rates, accelerating convergence.
+* **Regularization Effect:** Slight stochasticity introduced by batch-level statistics provides mild regularization, potentially reducing overfitting.
+* **Reduces Dependence on Initialization:** Networks become less sensitive to weight initialization, simplifying model training.
+
+<div align="center">
+  <!-- Espacio reservado para comparación visual con y sin Batch Normalization -->
+<img width="535" height="363" alt="batch_norm_milestone" src="https://github.com/user-attachments/assets/ca667d2c-8d21-438d-8c68-1dbb98e87b81" />
+</div>
+
+### Practical Implementation
+
+Batch Normalization layers are widely available in frameworks like:
+
+* PyTorch: [`[torch.nn.BatchNorm2d](https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm2d.html)`](https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm2d.html)
+
+Typically, BN is placed **after convolutional layers and before activation functions**.
+
+```python
+# PyTorch Example
+import torch.nn as nn
+
+layer = nn.Sequential(
+    nn.Conv2d(in_channels, out_channels, kernel_size=3),
+    nn.BatchNorm2d(out_channels),
+    nn.ReLU()
+)
+```
+
+### Why Batch Normalization is Less Prevalent Today
+
+Despite its popularity, recent architectures increasingly prefer alternatives like Layer Normalization, Group Normalization, and Instance Normalization, primarily due to:
+
+* **Dependence on Batch Size:** BN performance degrades significantly with small batch sizes or inconsistent batch statistics (e.g., online learning or reinforcement learning scenarios).
+* **Complexity in Distributed Training:** Calculating batch statistics across multiple GPUs adds complexity and can degrade computational efficiency.
+* **Instability in Transfer Learning:** When fine-tuning pretrained models, different distributions can conflict with learned BN parameters, requiring recalibration or freezing of layers.
 
 # 3.3 Dropout
 
