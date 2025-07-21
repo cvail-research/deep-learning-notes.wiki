@@ -1,4 +1,4 @@
-# Data Augmentation
+# 3.1 Data Augmentation
 
 The backbone of any deep‑learning system is **data plus architecture**. Abundant, diverse data lets a network discover robust patterns; without it, even the best model underfits.
 When raw data are scarce, **data augmentation** steps in: synthetic transformations of existing samples that expose the model to new viewpoints, lighting conditions, and geometries, improving generalisation across supervised, self‑supervised, and reinforcement‑learning scenarios.
@@ -49,15 +49,16 @@ Some final comments:
 - Keep a **clean validation set**—never augment it—so metrics reflect true generalisation.
 
 
-# Batch Normalization
+# 3.2 Batch Normalization
 
 
 
-- Dropout
-- Prunning
-- Regularization
-- LR scheduler
-- Optimizadores (Adam)
-- Logger (Wandb)
-- Tuning
+# 3.3 Dropout
 
+# 3.4 Regularization
+
+# 3.5 LR scheduler
+
+# 3.6 Optimizadores
+
+# 3.7 Logger (Wandb)
