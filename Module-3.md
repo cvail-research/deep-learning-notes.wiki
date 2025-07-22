@@ -118,6 +118,70 @@ Despite its popularity, recent architectures increasingly prefer alternatives li
 
 # 3.3 Dropout
 
+Dropout, introduced by Geoffrey Hinton, Nitish Srivastava, Alex Krizhevsky, Ilya Sutskever (this guy is amazing), and Ruslan Salakhutdinov in 2014, is a powerful regularization technique designed to prevent overfitting in deep neural networks. It is conceptually simple yet highly effective, fundamentally altering the training dynamics and generalization capabilities of neural models.
+
+### Core Concept
+
+At each training step, Dropout randomly sets a fraction $p$ of input units to zero with probability $p$, effectively creating a thinned network structure for each iteration. Consequently, each neuron learns robust features rather than co-dependencies, diminishing overfitting and improving generalization. During inference, Dropout is disabled, and weights are scaled accordingly to preserve expected activations.
+
+<div align="center">
+
+<img width="500" height="150" alt="image" src="https://github.com/user-attachments/assets/cf220200-e7e7-407b-8708-360743ad989a" />
+
+</div>
+
+### Mathematical Perspective
+
+Formally, Dropout can be expressed as:
+
+$$
+y_i^{(l)} = m_i^{(l)} \cdot x_i^{(l)}, \quad \text{where} \quad m_i^{(l)} \sim \text{Bernoulli}(1 - p)
+$$
+
+Here, $m_i^{(l)}$ is a binary mask sampled from a Bernoulli distribution. To maintain expected activations consistent during inference, the activations are typically scaled by $\frac{1}{1 - p}$.
+
+### Dropout as Regularization and Ensemble
+
+Dropout acts as implicit ensemble learning. Training with dropout can be interpreted as training exponentially many sub-networks that share parameters. At inference, averaging these sub-networks effectively simulates an ensemble, reducing variance and enhancing robustness.
+
+
+### Implementation in PyTorch
+
+PyTorch simplifies Dropout implementation with built-in modules such as `torch.nn.Dropout`. During training, neurons are randomly masked, and retained neurons are scaled by $\frac{1}{1-p}$ to maintain activation magnitudes consistent with inference time.
+
+```python
+import torch
+import torch.nn as nn
+
+# Example Dropout layer
+layer = nn.Sequential(
+    nn.Linear(in_features, out_features),
+    nn.ReLU(),
+    nn.Dropout(p=0.5)
+)
+```
+
+Illustrating Dropout behavior with a random tensor:
+
+<div align="center">
+<img width="728" height="300" alt="image" src="https://github.com/user-attachments/assets/2c933b09-2271-4098-99fa-984824bfd05d" />
+
+</div>
+
+The retained neuron values precisely match explicit scaling by $\frac{1}{1 - p}$:
+
+<div align="center">
+<img width="728" height="300" alt="image" src="https://github.com/user-attachments/assets/f5287f80-4eba-44f2-b7c8-c879d28284a6" />
+
+</div>
+
+### Best Practices
+
+* Typical values for dropout probability $p$ range between 0.2 to 0.5; excessively high values may degrade model capacity.
+* Dropout should not be applied to the output layer.
+* Some alternatives like Drop-path are more common today
+
+
 # 3.4 Regularization
 
 # 3.5 LR scheduler
