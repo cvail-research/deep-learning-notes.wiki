@@ -182,10 +182,10 @@ The retained neuron values precisely match explicit scaling by $\frac{1}{1 - p}$
 * Some alternatives like Drop-path are more common today
 
 
-# 3.4 Regularization
+# 3.4 Explicit Regularization (L2 vs Weight decay, L1)
 
 # 3.5 LR scheduler
 
-# 3.6 Optimizadores
+# 3.6 Optimizers
 
 # 3.7 Logger (Wandb)
