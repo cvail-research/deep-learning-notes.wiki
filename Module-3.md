@@ -182,7 +182,83 @@ The retained neuron values precisely match explicit scaling by $\frac{1}{1 - p}$
 * Some alternatives like Drop-path are more common today
 
 
-# 3.4 Explicit Regularization (L2 vs Weight decay, L1)
+# 3.4 Explicit Regularization (L2 vs Weight Decay, L1)
+
+### Visual Intuition: The Bias-Variance Tradeoff
+
+Imagine a dartboard:
+
+* **High Bias, Low Variance**: All darts land far from the bullseye but close together.
+* **Low Bias, High Variance**: Darts spread randomly around the board.
+* **Low Bias, Low Variance**: Tight cluster near bullseye (ideal scenario).
+* **High Bias, High Variance**: Chaotic and unreliable performance.
+
+Regularization intentionally introduces bias (simplifies the model) to substantially reduce variance (stabilizes performance). The net result is improved generalization.
+
+<div align="center">
+<img width="702" height="695" alt="Screenshot at Jul 23 14-21-36" src="https://github.com/user-attachments/assets/4b842ff2-cd7a-48a4-9413-8addf9d14d75" />
+
+</div>
+
+### Mathematical Formulation
+
+In explicit regularization, the loss function \$\mathcal{L}\$ combines fidelity (data fit) with a penalty \$R(\theta)\$ on parameters \$\theta\$, scaled by a regularization hyperparameter \$\lambda\$:
+
+
+
+<div align="center">
+<img width="424" height="86" alt="CodeCogsEqn - 2025-07-23T142538 092" src="https://github.com/user-attachments/assets/c6c90682-4503-450b-9018-6f36635d2aaa" />
+
+</div>
+
+
+Here:
+
+* **Fidelity** ensures predictions closely match ground-truth labels.
+* **Regularization** penalizes model complexity, discouraging overfitting.
+* **\$\lambda\$** controls the trade-off: larger values promote simpler models.
+
+### Common Regularizers
+
+
+| Regularizer           | Mathematical Form                     | Impact on Weights                                          | Use Cases & Effects                                                                                                                                                  |
+| --------------------- | ------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ | 
+| **L2 Regularization** | \$R(\theta) = \sum\_{i} \theta\_i^2\$ | Shrinks weights uniformly; does not induce exact sparsity. | Stabilizes learning; reduces parameter magnitude (common default). |                                                           |                                                                    |
+| **L1 Regularization** | \$R(\theta) = \sum\_{i} \theta\_i\$                                                                                | Encourages sparse solutions; drives many weights to zero. | Feature selection, compressing models, promoting interpretability. |
+
+
+### Equivalence: Weight Decay vs. L2 Regularization
+
+In optimization, particularly with optimizers like SGD, weight decay is mathematically equivalent to adding an L2 penalty. But in **Adam**, this equivalence breaks due to the adaptive learning rate.
+
+#### Naive L2 in Adam:
+
+When you apply L2 regularization by adding \$\lambda \theta\$ to the gradients:
+
+$$
+\nabla_{\theta}\mathcal{L}(\theta) = \nabla_{\theta}\mathcal{F}(\theta) + \lambda \theta
+$$
+
+This gradient is then passed into Adam, which rescales it using the moving averages of first and second moments (adaptive behavior). Thus, **L2 interacts with the moment estimates**, which can lead to unintuitive effects.
+
+#### AdamW: Decoupled Weight Decay
+
+In Adam, the weight decay is usually implemented by adding wd*w (wd is weight decay here) to the gradients (Ist case), rather than actually subtracting from weights (IInd case).
+
+
+
+This final decay step is not influenced by adaptive statistics. It enforces a direct, clean shrinkage on the weights, truly mimicking L2 regularization in a principled way.
+
+* **Adam + L2 penalty**: mixes gradient with penalty → interacts with momentum.
+* **AdamW**: separates gradient and penalty → pure, unbiased decay.
+
+```python
+# Ist: Adam weight decay implementation (L2 regularization)
+final_loss = loss + wd * all_weights.pow(2).sum() / 2
+# IInd: equivalent to this in SGD
+w = w - lr * w.grad - lr * wd * w
+```
+
 
 # 3.5 LR scheduler
 
