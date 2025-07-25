@@ -260,7 +260,52 @@ w = w - lr * w.grad - lr * wd * w
 ```
 
 
-# 3.5 LR scheduler
+# 3.5 Learning‑Rate Scheduling
+
+A network’s **learning rate (LR)** is the master knob that controls how fast it learns.  
+Set it too high → divergence; too low → stagnation. **Scheduling** is the art of _changing_ LR over training so we move fast early and fine‑tune late.
+
+> **Start bold, finish precise.**  
+> Large steps explore the loss landscape; tiny steps carve the final minima.
+
+---
+
+### Canonical Schedules
+
+| Schedule | Intuition | Typical Use‑Cases |
+| --------| --------- | ----------------- |
+| **Step** | Manual “plateaus” every *T* steps. | Old but reliable; classification baselines. |
+| **Exponential**  | Continuous decay. | Long training jobs where fine control is unnecessary. |
+| **Polynomial** | Smoothly drops to 0. | Semantic segmentation, detection (e.g. DeepLab). |
+| **Cosine Annealing**  | Fast start, slow finish. | Modern default for vision (ResNet, ViT). |
+| **Cyclic / One‑Cycle** | Briefly _increase_ LR to escape basins, then anneal. | Fast convergence in ≤100 epochs; works well with Adam/AdamW. |
+
+<div align="center">
+
+<img width="650" height="500" alt="CodeCogsEqn - 2025-07-23T142538 092" src="https://github.com/user-attachments/assets/5fe6a183-2fd9-4d9a-a4ff-145ee1af04d8" />
+
+</div>
+
+
+---
+
+### Warm‑Up
+
+Small batches, large models, or heavy regularization can make the first updates unstable.  
+**Linear warm‑up** ramps LR from 0 to $\eta_0$ over the first 3‑5 epochs, preventing gradient explosions. More info: https://arxiv.org/abs/2406.09405
+
+---
+
+### Some tips
+
+* **Debug with a fixed LR first.** If loss doesn’t drop, a fancy schedule won’t rescue you.  
+* **Match batch size.** Double the batch → double the LR _and_ every LR on the schedule.  
+* **Combine with weight decay thoughtfully.** Aggressive decay late in training can stall progress if LR is already near zero.  
+* **Checkpoint at LR drops.** Most performance jumps happen right after decay events.  
+* **Hyper‑parameter search:** tune _initial_ LR; the schedule shape usually transfers.
+
+
+
 
 # 3.6 Optimizers
 
