@@ -309,4 +309,80 @@ Small batches, large models, or heavy regularization can make the first updates 
 
 # 3.6 Optimizers
 
+Choosing the right optimizer profoundly affects training speed, stability, and final performance. Optimizers navigate the high-dimensional loss landscape to efficiently minimize error, adapting gradients and update magnitudes intelligently.
+
+### Stochastic Gradient Descent (SGD)
+
+SGD is the simplest and most classical optimization method. At each step, parameters $\theta$ are updated by subtracting a small fraction (learning rate $\eta$) of the computed gradient:
+
+<div align="center">
+<img width="632" height="626" alt="image" src="https://github.com/user-attachments/assets/e602f3fc-1e98-4a5e-9c04-08f2ce5a96c2" />
+</div>
+
+* **Pros:** Simple, reliable, excellent generalization if tuned correctly.
+* **Cons:** Sensitive to hyperparameters, slow convergence especially in ill-conditioned problems, and requires careful tuning of learning rate schedules.
+
+### Adaptive Moment Estimation (Adam)
+
+Adam combines momentum (moving average of gradients) and RMSProp (moving average of squared gradients) to adaptively set learning rates per parameter:
+
+<div align="center">
+<img width="616" height="658" alt="image" src="https://github.com/user-attachments/assets/38312771-40f8-4c96-a4be-9a5d6446007b" />
+</div>
+
+
+* **Pros:** Less sensitive to learning rate, robust default, suitable for large-scale problems.
+* **Cons:** May generalize slightly worse than finely-tuned SGD; can exhibit instability in convergence due to adaptive behaviors.
+
+Torch implementation: [`torch.optim.Adam`](https://pytorch.org/docs/stable/generated/torch.optim.Adam.html)
+
+### AdamW (Decoupled Weight Decay)
+
+AdamW improves Adam by separating weight decay from adaptive gradient calculations. The weight decay directly penalizes parameters independently of gradient momentum, providing clearer and more effective regularization:
+
+<div align="center">
+<img width="617" height="635" alt="image" src="https://github.com/user-attachments/assets/aefab992-c4cf-448a-899b-174f26e42109" />
+</div>
+
+* **Pros:** Significantly improves regularization effectiveness over standard Adam; easier to tune.
+* **Cons:** Still inherits some adaptive instability from Adam; careful tuning of hyperparameters remains essential.
+
+Torch implementation: [`torch.optim.AdamW`](https://pytorch.org/docs/stable/generated/torch.optim.AdamW.html)
+
+### Muon (Second-order Approximation via Newton-Schulz)
+
+Muon leverages second-order approximations by employing the Newton-Schulz iteration for efficiently approximating the inverse Hessian or Fisher information matrix. It aims to combine the benefits of adaptive methods with second-order optimization principles:
+
+<div align="center">
+<img width="430" height="435" alt="image" src="https://github.com/user-attachments/assets/7ecb2f56-5da7-4f56-9863-7069272a8c3a" />
+</div>
+
+* **Principle:**
+
+  * Approximates second-order information (curvature) without explicitly computing the Hessian.
+  * Accelerates convergence especially on ill-conditioned or complex loss surfaces.
+
+* **Pros:** Faster convergence compared to first-order methods; robust to complex optimization landscapes.
+
+* **Cons:** Higher computational cost per iteration due to second-order approximation.
+
+Reference and implementation details: [Muon Optimizer](https://semillerocv.alwaysdata.net/books/optimization/page/muon-optimizer-un-enfoque-basado-en-newton-schulz)
+
+### Natural Gradient Optimization
+
+Natural gradients move parameters considering the geometry of the parameter space defined by the Fisher information matrix $F$. Updates follow the direction of steepest descent in a metric space determined by $F^{-1}$:
+
+$$
+\theta \leftarrow \theta - \eta F^{-1}\nabla_{\theta}\mathcal{L}(\theta)
+$$
+
+* **Pros:** Achieves faster convergence by respecting the intrinsic geometry of the probability distribution space; effective in highly complex spaces such as reinforcement learning.
+* **Cons:** Computationally expensive; approximations typically required for large-scale problems.
+
+Torch implementation example: [`torch.optim.LBFGS`](https://pytorch.org/docs/stable/generated/torch.optim.LBFGS.html) can approximate second-order behavior; specialized libraries required for pure natural gradient.
+
+### Recommendations
+
+* Start with AdamW for general-purpose training.
+* Transition to Muon or natural gradients if faster convergence is critical and computational resources permit.
 # 3.7 Logger (Wandb)
