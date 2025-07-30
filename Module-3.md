@@ -385,4 +385,29 @@ Torch implementation example: [`torch.optim.LBFGS`](https://pytorch.org/docs/sta
 
 * Start with AdamW for general-purpose training.
 * Transition to Muon or natural gradients if faster convergence is critical and computational resources permit.
+
+
 # 3.7 Logger (Wandb)
+
+**Weights & Biases (Wandb)** is the modern, go-to tool for tracking, visualizing, and managing machine learning experiments. Surpassing traditional solutions like TensorBoard, Wandb streamlines deep-learning workflows with an intuitive, cloud-based platform.
+
+### Core Advantages of Wandb:
+
+* **Rich Visualization:** Automatically log metrics, visualize training curves, and interactively compare model runs.
+* **Collaborative Logging:** Share live updates and insights with your team, facilitating collaboration and transparency.
+* **Media Support:** Effortlessly upload images, videos, model predictions, and custom visualizations directly during training.
+* **Generous Free Tier:** Provides 100 GB storage per project, supporting extensive experimentation at zero cost.
+
+### Why Prefer Wandb over TensorBoard?
+
+* Superior ease of use, setup simplicity, and richer visualizations.
+* Cloud-based storage and management eliminate local storage headaches.
+* Built-in collaboration tools simplify team workflows and reproducibility.
+
+### Example interface
+
+<div align="center">
+  <img width="697" height="375" alt="image" src="https://github.com/user-attachments/assets/c22f9cec-9337-4a04-ac9c-de2b202b6ec9" />
+</div>
+
+Official documentation: [https://docs.wandb.ai/](https://docs.wandb.ai/)
