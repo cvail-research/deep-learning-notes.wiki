@@ -7,25 +7,37 @@ Dataloaders
 Metrics
 Overfitting and underfitting
 
-# 1.1 Deep Learning Paradigms
+# 1.1 Introduction to Deep Learning
 
-## 1.1.1 Supervised Learning Algorithms 
+## What is Deep Learning? 
+
+Artificial Intelligence (AI), Machine Learning (ML), and Deep Learning (DL) are foundational concepts in modern computer science. Although often confused, they are not the same. They are distinct concepts that form a clear hierarchy: Machine Learning is a subfield of AI, and Deep Learning is a specialized branch of Machine Learning.
+
+Machine learning algorithms range from simple models like linear regression and decision trees to more complex ones like random forests and support vector machines. These algorithm are often easier to interpret and less complex than deep learning ones. Deep learning employs multi-layered artificial neural networks, which are inspired by the structure of the human brain, to learn from vast amounts of data. These are built using multi-layered artificial neural networks, inspired by the structure of the human brain. The "deep" in deep learning refers to the presence of multiple layers in the network.
+
+## Its importance
+
+## Applications
+
+# 1.2 Deep Learning Paradigms
+
+## Supervised Learning Algorithms 
 
 Supervised learning algorithms rely on a dataset where each example is *paired* with a label that indicates its target value. For instance, the MNIST dataset consists of 70,000 images of handwritten digits ranging from 0 to 9. Each image in MNIST is associated with one of 10 labels, representing the corresponding digit, which represent the corresponding digit. This label provides guidance for the algorithm, allowing it to correctly classify new examples based on the patterns it has learned.
 
-## 1.1.2 Unsupervised Learning Algorithms
+## Unsupervised Learning Algorithms
 
 Unsupervised learning algorithms use a dataset that *doesn't include* labels for the examples. The goal is to identify hidden patterns or structures in the data without predefined categories. For instance, in clustering tasks, an algorithm might analyze a set of images and group them based on similarities, without prior knowledge of what the images represent. Unlike supervised learning, there are no predefined labels to guide the model's learning process.
 
-## 1.1.3 Reinforcement Learning
+## Reinforcement Learning
 
 Reinforcement Learning is a type of machine learning where an algorithm learns to make decisions by interacting with its environment and receiving feedback through rewards or penalties. The main idea is to learn from trial and error to achieve the best results over time. For example, in a computer vision task like a robot learning to navigate a room, the robot tries different actions and receives feedback. Positive feedback (rewards) is given when the robot avoids obstacles, while negative feedback (penalties) is given for collisions. The robot uses this feedback to improve its actions and learn the best way to move through the room.
 
 Unlike supervised learning, which uses labeled data, or unsupervised learning, which finds patterns without labels, reinforcement learning relies on this feedback to learn and adjust its behavior. The system aims to find the best strategy, or policy, that maximizes the total reward over time.
 
-# 1.2 Deep Neural Networks
+# 1.3 Foundation of Neural Networks
 
-## 1.2.1 Rosenblatt's Perceptron
+## Rosenblatt's Perceptron
 
 The perceptron is a simplified model of a biological neuron. In a biological neuron, there is a cell body, dendrites, and an axon. Connections between neurons, known as synapses, allow for communication. When a neuron receives enough stimuli through its dendrites, it becomes excited and sends a signal through its axon. This signal then travels to other neurons connected via synapses. Synaptic signals can be excitatory or inhibitory.
 
