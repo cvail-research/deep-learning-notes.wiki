@@ -30,12 +30,20 @@ Deep learning scales effortlessly on large datasets and takes full advantage of 
   * **Semantic Segmentation**: Tesla’s Autopilot segments road scenes into drivable lanes, sidewalks and obstacles, enabling more precise path planning for autonomous driving.
   * **Medical Imaging Analysis**: DeepMind’s retinal screening system classifies eye scans to detect signs of diabetic retinopathy earlier and more reliably than standard clinical assessment.
 
+<p align="center">
+  <img src="https://images.prismic.io/deepomatic/65d4ab033a605798c18bf149_ImageClass%2CDetect%2CSegm.png" alt="CV applications" width="800" />
+</p>
+
 * **Natural Language Processing (NLP)**
 
   * **Machine Translation**: DeepL and Google Translate use transformer-based models to translate text between dozens of languages with near-human fluency.
   * **Text Summarization**: OpenAI’s GPT-based APIs summarize long articles into concise abstracts, helping researchers and professionals digest information quickly.
   * **Sentiment Analysis**: Twitter employs sentiment analysis to monitor public opinion by classifying tweets as positive, negative or neutral in real time.
   * **Question Answering**: IBM Watson’s NLP models power customer-service chatbots that interpret user queries and retrieve exact answers from large knowledge bases.
+
+<p align="center">
+  <img src="https://www.nomidl.com/wp-content/uploads/2021/11/natural-language-processing-1.png" alt="NLP Applications" width="600" />
+</p>
 
 * **Speech**
 
@@ -44,14 +52,51 @@ Deep learning scales effortlessly on large datasets and takes full advantage of 
   * **Speaker Identification**: Banking apps use speaker identification to verify a caller’s identity by matching voice prints against enrolled profiles, strengthening security.
   * **Voice Translation**: Skype Translator leverages speech-to-text, machine translation and text-to-speech in sequence to provide near-instantaneous bilingual conversations.
 
+<p align="center">
+  <img src="https://aiola.ai/wp-content/uploads/2025/01/speech-processing.jpeg" alt="Speech applications" width="600" />
+</p>
 
-# 1.2 Deep Learning Paradigms
+# 1.2 Learning Paradigms
 
-## Supervised Learning Algorithms 
+Deep learning involves three main learning paradigms: supervised learning, unsupervised learning and reinforcement learning, each defining a different way for models to learn from data. 
 
-Supervised learning algorithms rely on a dataset where each example is *paired* with a label that indicates its target value. For instance, the MNIST dataset consists of 70,000 images of handwritten digits ranging from 0 to 9. Each image in MNIST is associated with one of 10 labels, representing the corresponding digit, which represent the corresponding digit. This label provides guidance for the algorithm, allowing it to correctly classify new examples based on the patterns it has learned.
+## Supervised Learning
 
-## Unsupervised Learning Algorithms
+In supervised learning, a neural network learns to map inputs to outputs using a dataset of *input–output pairs*. The goal is for the model to generalize from these examples so that it can predict the correct output for new, unseen inputs. We assume there exists an unknown function $f$ that maps inputs to outputs $y = f \left(x\right).$ We choose a parameterized family of functions $f_{\theta}$ (e.g. a neural network with weights $\theta$) and aims to find weights such that $f_{\theta} \approx y.$
+
+**Examples**
+
+* **Image Classification**
+
+  * **Handwritten Digit Recognition (MNIST)**
+    The MNIST dataset contains 70,000 grayscale images of handwritten digits (0–9), each 28×28 pixels. Every image is paired with one of ten labels indicating the digit shown. During training, a model learns to map the pixel values to the correct digit—once trained, it can classify new, unseen digit images by recognizing the learned patterns of strokes and shapes.
+  * **Medical Imaging**
+    Classify MRI or CT scans to detect anomalies such as tumors. Labels (e.g., “tumor” vs. “healthy”) guide the network to focus on the visual features that distinguish diseased tissue from normal tissue.
+
+* **Natural Language Processing**
+
+  * **Sentiment Analysis**
+    Classify text, like movie reviews or tweets as positive or negative based on labeled examples. For instance, reviews rated 4–5 stars are “positive,” while 1–2 stars are “negative,” helping the model learn which words and phrases signal sentiment.
+  * **Spam Detection**
+    Flag emails or messages as “spam” or “not spam.” Each training example consists of an email’s content (input) and a binary label; the network learns to spot common spam patterns (e.g., suspicious keywords or links).
+
+* **Regression**
+
+  * **House Price Prediction**
+    Estimate a home’s sale price from features such as square footage, location and age. Each training record provides the true sale price, allowing the model to learn how feature values map to a continuous target.
+  * **Stock Price Forecasting**
+    Predict next-day closing prices using historical price data. Time-series inputs (e.g., the last 30 days of prices) are paired with the actual next-day price during training.
+
+* **Time Series Classification**
+
+  * **Activity Recognition**
+    Classify sequences of sensor readings (e.g., accelerometer data) into actions like walking, running or sitting. Each time-series segment is labeled with the true activity, enabling the model to learn temporal patterns of movement.
+
+<p align="center">
+  <img src="https://miro.medium.com/v2/resize:fit:640/format:webp/0*u5-PcKYVfUE5s2by.gif" alt="Demo GIF" width="600" />
+</p>
+
+## Unsupervised Learning
 
 Unsupervised learning algorithms use a dataset that *doesn't include* labels for the examples. The goal is to identify hidden patterns or structures in the data without predefined categories. For instance, in clustering tasks, an algorithm might analyze a set of images and group them based on similarities, without prior knowledge of what the images represent. Unlike supervised learning, there are no predefined labels to guide the model's learning process.
 
