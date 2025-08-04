@@ -153,7 +153,7 @@ Reinforcement Learning (RL) is a machine-learning paradigm in which an algorithm
 * **Return and Discounting**: The agent aims to maximize the return, often the sum of future rewards. In practice we use a discount factor $\gamma \in \left[0,1\right)$ so that
 
 $$
-\Large G_t = r_{t+1} + \gamma\,r_{t+2} + \gamma^2\,r_{t+3} + \cdots
+\large G_t = r_{t+1} + \gamma\,r_{t+2} + \gamma^2\,r_{t+3} + \cdots
 $$
 
 which balances immediate and long-term gains.
@@ -199,7 +199,7 @@ The perceptron, introduced by Frank Rosenblatt in 1958, is a simplified mathemat
 * **Activation function:** A step function converts the weighted sum $z$ into an output $y$:
 
 $$
-\Large
+\large
 y = 
 \begin{cases}
 1, & \text{if } z \ge 0,\\
@@ -212,7 +212,7 @@ This non-linearity allows the perceptron to make binary decisions.
 * **Learning Rule:** After each example, the perceptron updates its weights based on the error $\left(\hat y - y \right)$:
 
 $$
-\Large
+\large
 w_i \leftarrow w_i + \eta\,\bigl(y - \hat{y}\bigr)\,x_i,
 \qquad
 b \leftarrow b + \eta\,\bigl(y - \hat{y}\bigr)
@@ -229,15 +229,15 @@ This rule increases weights for inputs that should have fired and decreases them
 Multilayer Perceptrons (MLPs), or feedforward neural networks, extend the single‐layer perceptron by stacking several layers of weighted sums and nonlinear activations to approximate a target function $y = f^*(x).$ An MLP defines a parameterized mapping $y = f_{\theta}(x).$ where $\theta$ collects all weights and biases in the network. The network is built as a composition of $L$ layers:
 
 $$
-\Large
+\large
 f_{\theta}(x) = f^{(L)}\bigl(a^{(L-1)}\bigr), \quad a^{(0)} = x.
 $$
 
 and for each layer $\ell = 1, \dots, L$:
 
 $$
-\Large
-z^{(\ell)} = W^{(\ell)}\,a^{(\ell-1)} + b^{(\ell)}, \qquad a^{(\ell)} = \sigma\bigl(z^{(\ell)}\bigr),
+\large
+z^{(\ell)} = W^{(\ell)}a^{(\ell-1)} + b^{(\ell)}, \qquad a^{(\ell)} = \sigma\bigl(z^{(\ell)}\bigr),
 $$
 
 where 
@@ -249,11 +249,9 @@ where
 The input layer $a^{(0)}$ simply holds the feature vector $x$, and the output layer $a^{(L)}$ produces the final prediction $f_{\theta}(x)$. During training, the parameters  
 
 $$
-\Large
-\theta = \{ W^{(\ell)},b^{(\ell)} \}\_{\ell=1}^L
+\large
+\theta = \lbrace W^{(\ell)},b^{(\ell)}\rbrace\_{\ell=1}^L
 $$
-
-
   
 are adjusted (via backpropagation and gradient descent) so that $f_{\theta}(x) \approx f^{*}(x)$ for all examples in the training set. The depth of the MLP is $L$, and its ability to model complex functions grows with more layers and neurons per layer.
 
@@ -262,14 +260,15 @@ are adjusted (via backpropagation and gradient descent) so that $f_{\theta}(x) \
   <img src="https://media.licdn.com/dms/image/D5612AQGNjUevxbUE_A/article-cover_image-shrink_720_1280/0/1677211887007?e=2147483647&v=beta&t=cwgMLvP3kROyG-XNVzrNO6mBV52uHeNYLKFjPDcuhUI" alt="feedforward network" style="max-width: 100%; height: auto;">
 </p>
 
-# 1.3 Weight Initialization
+# 1.4 Weight Initialization
 
-Weight initialization is a crucial aspect of training neural networks, significantly impacting the learning process. Proper initialization of weights helps mitigate common issues like vanishing and exploding gradients, which can hinder the training of deep networks.
+Weight initialization plays a critical role in training deep neural networks, as it directly affects how signals and gradients flow through the model. A good initialization strategy can dramatically accelerate convergence and improve final performance by avoiding two notorious problems:
 
-**Vanishing Gradients:** In deep networks, gradients are used to update the weights during backpropagation. When gradients become too small as they are propagated backward through the layers, it results in minimal weight updates. This problem, known as vanishing gradients, causes the network to learn very slowly or even prevent learning from progressing entirely. This typically occurs in networks with activation functions that squash their input into a small range, such as the sigmoid or hyperbolic tangent (tanh) functions. These functions are prone to the saturation problem, where gradients become nearly zero for large or small input values.
+**Vanishing Gradients:** In backpropagation, gradients flow from the output layer back toward the input. If weights are initialized too small, or if activation functions squash their inputs into narrow ranges, these gradients shrink exponentially with each layer. As a result, updates become negligible, lower layers learn almost nothing, and training stalls or proceeds at a crawl.
 
+This issue is especially acute with sigmoid or tanh activations, which saturate for large positive or negative inputs (their derivatives approach zero).
 
-**Exploding Gradients:** Conversely, exploding gradients occur when gradients become excessively large during backpropagation. This can lead to unstable updates and cause the network weights to diverge, making training ineffective. Exploding gradients are often observed in deep networks or in networks with large initial weights.
+**Exploding Gradients:** At the other extreme, initializing weights too large can amplify gradients as they propagate backward. This can lead to unstable weight updates with excessively large parameter steps and may cause numerical overflow and divergence of the training process. Exploding gradients often surface in very deep models or recurrent architectures when initial weights have high variance.
 
 To address these issues, weight initialization strategies are designed to ensure that gradients neither vanish nor explode. Some common approaches include:
 
