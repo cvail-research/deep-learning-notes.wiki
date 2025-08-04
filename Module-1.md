@@ -96,15 +96,79 @@ In supervised learning, a neural network learns to map inputs to outputs using a
   <img src="https://miro.medium.com/v2/resize:fit:640/format:webp/0*u5-PcKYVfUE5s2by.gif" alt="Demo GIF" width="600" />
 </p>
 
+[Recommended Video](https://youtu.be/aircAruvnKk?si=9DFibjHk6ecNr2Ga)
+
 ## Unsupervised Learning
 
-Unsupervised learning algorithms use a dataset that *doesn't include* labels for the examples. The goal is to identify hidden patterns or structures in the data without predefined categories. For instance, in clustering tasks, an algorithm might analyze a set of images and group them based on similarities, without prior knowledge of what the images represent. Unlike supervised learning, there are no predefined labels to guide the model's learning process.
+Unsupervised learning leverages data that contains no explicit labels or target values. Instead of being told “this input corresponds to that output,” the algorithm must uncover the underlying structure of the data on its own. In deep learning, this often takes the form of autoencoders, which compress and reconstruct inputs to learn compact feature representations, or generative models like GANs and VAEs, which learn to generate new samples matching the data distribution. Because it doesn’t need labels, unsupervised learning is ideal when manual annotation would be too slow or costly. You can feed in massive amounts of raw data to automatically discover clusters or latent variables, explore what’s hidden, and you can even speed up later supervised projects by feeding these automatically learned features into them, so you don’t have to label all your data by hand first.
+
+<p align="center">
+  <img src="https://miro.medium.com/v2/resize:fit:1400/0*UqNa_rERuuM2rf6m.png" alt="unsupervised" width="600" />
+</p>
+
+**Main Task Categories**
+
+* **Clustering**: Partition data into homogeneous groups (e.g., segment customers by purchasing behavior for targeted marketing).
+
+  * **Algorithms**:
+
+    * K-means: assign each point to the nearest centroid.
+    * DBSCAN: group points by density, labeling low-density points as noise.
+
+* **Dimensionality Reduction**: Find a compact representation of high-dimensional data (e.g., visualize gene-expression profiles in 2D to spot cell subtypes).
+
+  * **Algorithms**:
+
+    * PCA (Principal Component Analysis): linear projection that maximizes variance.
+    * t-SNE or UMAP: nonlinear embeddings for visualization.
+
+* **Anomaly (Outlier) Detection**: Identify rare or unusual observations (e.g., detect fraudulent transactions in financial records).
+
+  * **Algorithms**:
+
+    * Isolation Forest: builds random trees to isolate anomalies quickly.
+    * One-Class SVM: learns a boundary around normal data.
+
+* **Representation Learning (Autoencoders, GANs)**: Learn compact, useful encodings of inputs (e.g., pretrain image encoders for downstream supervised tasks or generate realistic images).
+
+  * **Algorithms**:
+
+    * Autoencoder: compress and reconstruct inputs via a bottleneck layer.
+    * Variational Autoencoder (VAE), Generative Adversarial Network (GAN).
+
+
+[Recommended Video - Unsupervised Learning](https://youtu.be/yteYU_QpUxs?si=7mVwZEjQqP-etobA)
+[Recommended Video - Latent Space](https://youtu.be/o_cAOa5fMhE?si=6HnSHAJ430aEDid1)
 
 ## Reinforcement Learning
 
-Reinforcement Learning is a type of machine learning where an algorithm learns to make decisions by interacting with its environment and receiving feedback through rewards or penalties. The main idea is to learn from trial and error to achieve the best results over time. For example, in a computer vision task like a robot learning to navigate a room, the robot tries different actions and receives feedback. Positive feedback (rewards) is given when the robot avoids obstacles, while negative feedback (penalties) is given for collisions. The robot uses this feedback to improve its actions and learn the best way to move through the room.
+Reinforcement Learning (RL) is a machine-learning paradigm in which an algorithm learns to make a sequence of decisions by interacting with an environment and receiving rewards or penalties as feedback. Rather than learning from fixed examples (as in supervised learning) or mining unlabeled data (as in unsupervised learning), RL learns by trial and error, gradually improving its behavior to maximize cumulative reward.
 
-Unlike supervised learning, which uses labeled data, or unsupervised learning, which finds patterns without labels, reinforcement learning relies on this feedback to learn and adjust its behavior. The system aims to find the best strategy, or policy, that maximizes the total reward over time.
+**Key concepts**:
+
+* **Agent and Environment**: The agent observes the current state $s$ of the environment, takes an action $a$, and the environment returns a new state $s^{'}$ plus a scalar reward $r$.
+
+* **Policy**: A policy $\pi(a | s)$ defines the agent’s strategy—the probability of choosing action $a$ when in state $s$. Learning in RL means finding the policy that yields the highest total reward.
+
+* **Return and Discounting**: The agent aims to maximize the return, often the sum of future rewards. In practice we use a discount factor $\gamma \in \left[0,1\right)$ so that
+
+$$
+\Large G_t = r_{t+1} + \gamma\,r_{t+2} + \gamma^2\,r_{t+3} + \cdots
+$$
+
+which balances immediate and long-term gains.
+
+* **Value Function**: The value $V^{\pi}\left(s\right)$ is the expected return when starting in state $s$ and following policy $\pi$. It satisfies a recursive relation, but you can think of it simply as “how good is it to be in $s$ under $\pi$?”
+
+**Deep Reinforcement Learning**
+
+When states or actions are high-dimensional, such as images, audio or continuous controls, classical RL methods struggle. Deep RL addresses this by using a neural network to approximate:
+
+* A value function $V_{\theta}(s)$ or an action-value function $Q_{\theta}​(s,a)$.
+
+* A policy directly, as in Deep Policy Gradient methods.
+
+[Recommended Video - Reinforcement Learning](https://youtu.be/VnpRp7ZglfA?si=oTeYLjdt1VcmNMMH)
 
 # 1.3 Foundation of Neural Networks
 
