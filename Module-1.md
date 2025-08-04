@@ -180,39 +180,83 @@ When states or actions are high-dimensional, such as images, audio or continuous
 
 [Recommended Video - Reinforcement Learning](https://youtu.be/VnpRp7ZglfA?si=oTeYLjdt1VcmNMMH)
 
-# 1.3 Foundation of Neural Networks
+# 1.3 Foundations of Neural Networks
 
 ## Rosenblatt's Perceptron
 
-The perceptron is a simplified model of a biological neuron. In a biological neuron, there is a cell body, dendrites, and an axon. Connections between neurons, known as synapses, allow for communication. When a neuron receives enough stimuli through its dendrites, it becomes excited and sends a signal through its axon. This signal then travels to other neurons connected via synapses. Synaptic signals can be excitatory or inhibitory.
+The perceptron, introduced by Frank Rosenblatt in 1958, is a simplified mathematical model of a biological neuron. In biology, a neuron consists of a cell body, dendrites (which receive signals) and an axon (which sends signals). Synapses connections between neurons can be excitatory (promoting firing) or inhibitory (suppressing firing). When enough excitatory input arrives, the neuron “fires”, passing its signal onward.
 
 <p align="center">
   <img src="https://askabiologist.asu.edu/sites/default/files/resources/articles/neuron_anatomy.jpg" alt="biological neuron" style="max-width: 100%; height: auto;">
 </p>
 
-### Core components of Roseblatt's perceptron:
+**Core components of Roseblatt's perceptron:**
 
-* **Inputs and Weights:** Each input is associated with a weight that determines its contribution to the perceptron’s output. These weights are parameters that the perceptron adjusts during the learning process.
+* **Inputs and Weights:** Each input $x_{i}$​ is paired with a weight w_{i}. The weight determines how strongly that input influences the perceptron’s output. During learning, the perceptron adjusts these weights to correct its mistakes.
 
-* **Activation function:** The weighted sum of inputs is processed by an activation function, which introduces non-linearity into the network. This non-linearity is essential for neural networks to capture complex relationships between inputs and outputs, enabling them to learn complex patterns.
+* **Weighted Sum and Bias:** The perceptron computes the weighted sum $z=\sum_{i=1}^{n} w_{i}x_{i} + b$, where $b$ is a bias term that shifts the activation threshold.
 
-* **Learning Algorithm:** The perceptron learns by updating its weights according to the error between the predicted label and the ground-truth label. Rosenblatt's perceptron introduced the perceptron learning rule to guide this learning process.
+* **Activation function:** A step function converts the weighted sum $z$ into an output $y$:
+
+$$
+\Large
+y = 
+\begin{cases}
+1, & \text{if } z \ge 0,\\
+0, & \text{if } z < 0.
+\end{cases}
+$$
+
+This non-linearity allows the perceptron to make binary decisions.
+
+* **Learning Rule:** After each example, the perceptron updates its weights based on the error $\left(\hat y - y \right)$:
+
+$$
+\Large
+w_i \leftarrow w_i + \eta\,\bigl(y - \hat{y}\bigr)\,x_i,
+\qquad
+b \leftarrow b + \eta\,\bigl(y - \hat{y}\bigr)
+$$
+
+This rule increases weights for inputs that should have fired and decreases them for inputs that fired incorrectly.
 
 <p align="center">
   <img src="https://sunlab.org/teaching/cse6250/spring2024/assets/img/perceptron.9d145786.jpg" alt="perceptron" style="max-width: 100%; height: auto;">
 </p>
 
-## 1.2.2 Multilayer Perceptrons
+## Multilayer Perceptrons
 
-Multilayer Perceptrons (MLPs), also known as feedforward neural networks, are the simplest form of deep learning models. Their primary goal is to approximate a function $f^{* }$ that maps an input $x$ to a target label $y$. For example, in supervised classification, this can be expressed as $y=f^{* }(x)$. A feedforward neural network defines a mapping $y=f^{*}(x,\theta)$ and learns the value of the network parameters $\theta$ that result in the best function approximation.
-
-Feedforward neural networks can be thought of as a combination of multiple different functions, each of these functions represent what are know as a layer. This lets us describe a neural network in the following form:
+Multilayer Perceptrons (MLPs), or feedforward neural networks, extend the single‐layer perceptron by stacking several layers of weighted sums and nonlinear activations to approximate a target function $y = f^*(x).$ An MLP defines a parameterized mapping $y = f_{\theta}(x).$ where $\theta$ collects all weights and biases in the network. The network is built as a composition of $L$ layers:
 
 $$
-f\left(x \right)=f^{\left(3\right)} \left( f^{\left(2\right)} \left( f^{\left(1\right)} \left(x\right) \right) \right)
+\Large
+f_{\theta}(x) = f^{(L)}\bigl(a^{(L-1)}\bigr), \quad a^{(0)} = x.
 $$
 
-Where $f^{\left(1\right)}$ is the first layer, $f^{\left(2\right)}$ is the second layer, and so on. The depth of the model is determined by the number of functions that make up the network. The first layer is known as the input layer, while the final layer is referred to as the output layer. During the training phase, we want $f(x)$ to match $f^{* }(x)$.
+and for each layer $\ell = 1, \dots, L$:
+
+$$
+\Large
+z^{(\ell)} = W^{(\ell)}\,a^{(\ell-1)} + b^{(\ell)}, \qquad a^{(\ell)} = \sigma\bigl(z^{(\ell)}\bigr),
+$$
+
+where 
+
+- $W^{\left (\ell \right)}$ and $b^{\left(\ell \right)}$ are the weight matrix and bias vector of layer $\ell$,  
+- $\sigma(\cdot)$ is a nonlinear activation (e.g. ReLU, sigmoid),  
+- $a^{(\ell)}$ is the layer’s output (sometimes called its activation).
+
+The input layer $a^{(0)}$ simply holds the feature vector $x$, and the output layer $a^{(L)}$ produces the final prediction $f_{\theta}(x)$. During training, the parameters  
+
+$$
+\Large
+\theta = \{ W^{(\ell)},b^{(\ell)} \}\_{\ell=1}^L
+$$
+
+
+  
+are adjusted (via backpropagation and gradient descent) so that $f_{\theta}(x) \approx f^{*}(x)$ for all examples in the training set. The depth of the MLP is $L$, and its ability to model complex functions grows with more layers and neurons per layer.
+
 
 <p align="center">
   <img src="https://media.licdn.com/dms/image/D5612AQGNjUevxbUE_A/article-cover_image-shrink_720_1280/0/1677211887007?e=2147483647&v=beta&t=cwgMLvP3kROyG-XNVzrNO6mBV52uHeNYLKFjPDcuhUI" alt="feedforward network" style="max-width: 100%; height: auto;">
