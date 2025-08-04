@@ -168,6 +168,16 @@ When states or actions are high-dimensional, such as images, audio or continuous
 
 * A policy directly, as in Deep Policy Gradient methods.
 
+**Why Reinforcement Learning Matters**
+
+* **Games**: AlphaGo and AlphaZero learned superhuman strategies in Go and Chess purely by self-play.
+
+* **Robotics**: Sim-to-real training lets robots learn manipulation or locomotion skills in simulation before transferring them to hardware.
+
+* **Autonomous Vehicles**: Agents learn to make safe driving decisions by optimizing long-term safety and efficiency.
+
+* **Recommendation Systems**: An RL agent can adapt suggestions to maximize long-term user engagement rather than immediate clicks.
+
 [Recommended Video - Reinforcement Learning](https://youtu.be/VnpRp7ZglfA?si=oTeYLjdt1VcmNMMH)
 
 # 1.3 Foundation of Neural Networks
